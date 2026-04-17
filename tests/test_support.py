@@ -1,0 +1,65 @@
+from __future__ import annotations
+
+import csv
+import json
+import shutil
+import sys
+import tempfile
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Iterator
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+FIXTURE_SOURCE = ROOT / "tests" / "fixtures" / "source"
+RUNTIME_SUBDIRS = [
+    "runtime/raw",
+    "runtime/normalized",
+    "runtime/features",
+    "runtime/replay",
+    "runtime/candidates",
+    "runtime/backtests",
+    "runtime/dry_run",
+    "runtime/logs",
+    "runtime/manifests",
+]
+
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+
+@contextmanager
+def temporary_workspace() -> Iterator[Path]:
+    with tempfile.TemporaryDirectory() as temp_dir:
+        workspace = Path(temp_dir)
+        shutil.copytree(ROOT / "configs", workspace / "configs")
+        shutil.copytree(FIXTURE_SOURCE, workspace / "tests" / "fixtures" / "source")
+        for relative_path in RUNTIME_SUBDIRS:
+            (workspace / relative_path).mkdir(parents=True, exist_ok=True)
+        yield workspace
+
+
+def read_json(path: Path) -> object:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path: Path, payload: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def read_csv_rows(path: Path) -> list[dict[str, str]]:
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def write_csv_rows(path: Path, rows: list[dict[str, object]], fieldnames: list[str] | None = None) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    names = fieldnames or list(rows[0].keys()) if rows else fieldnames
+    if not names:
+        raise ValueError("fieldnames are required when writing an empty CSV fixture")
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=names)
+        writer.writeheader()
+        writer.writerows(rows)

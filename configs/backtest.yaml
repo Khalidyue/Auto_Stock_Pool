@@ -1,0 +1,6 @@
+execution_model: next_open_mock
+default_holding_days: 5
+fee_bps: 5
+slippage_bps: 10
+allow_limit_up_fill: false
+allow_limit_down_exit: false

@@ -1,0 +1,6 @@
+symbol,exchange,board,is_st,is_suspended,listing_date,industry_tags,name
+SZSE.002463,SZSE,sz_main,false,false,2007-01-10,ai_chain|pcb,沪电股份
+SZSE.300037,SZSE,chinext,false,false,2010-01-08,new_energy|battery_materials,新宙邦
+SZSE.001309,SZSE,sz_main,false,false,2022-07-01,ai_chain|storage,德明利
+SZSE.300458,SZSE,chinext,false,false,2015-05-15,ai_chain|aiot,全志科技
+SSE.600777,SSE,sh_main,true,false,2001-01-01,legacy|st,示例ST

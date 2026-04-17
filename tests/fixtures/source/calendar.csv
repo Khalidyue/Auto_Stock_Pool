@@ -1,0 +1,4 @@
+trade_date,is_open,prev_trade_date,next_trade_date,session_type,exchange
+2026-04-16,true,2026-04-15,2026-04-17,regular,A_SHARE
+2026-04-17,true,2026-04-16,2026-04-20,regular,A_SHARE
+2026-04-20,true,2026-04-17,2026-04-21,regular,A_SHARE

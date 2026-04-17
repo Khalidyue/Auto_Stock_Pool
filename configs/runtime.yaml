@@ -1,0 +1,21 @@
+storage:
+  backend: filesystem
+  atomic_writes: true
+  enable_parquet_mirror: false
+  enable_duckdb_catalog: false
+  parquet_dir: runtime/parquet
+  duckdb_path: runtime/manifests/artifact_catalog.duckdb
+  artifact_manifest_path: runtime/manifests/artifact_catalog.json
+
+rerun:
+  run_registry_path: runtime/manifests/run_registry.json
+  latest_runs_path: runtime/manifests/latest_runs.json
+  checkpoint_dir: runtime/manifests/checkpoints
+  summary_dir: runtime/logs/run_summaries
+  error_trace_dir: runtime/logs/errors
+  keep_latest_success_pointer: true
+
+observability:
+  emit_stage_summary: true
+  emit_result_summary: true
+  include_artifact_hashes: true

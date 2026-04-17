@@ -1,0 +1,59 @@
+strategy_id: performance_capital_technical_v1
+
+universe:
+  boards:
+    - sh_main
+    - sz_main
+    - chinext
+    - star
+  exclude_st: true
+  exclude_suspended: true
+
+performance:
+  min_net_profit_yoy_lower: 0.50
+  allowed_reason_tags:
+    - demand_expansion
+    - product_mix_upgrade
+    - margin_improve
+    - scale_effect
+  reject_profit_quality_flags:
+    - non_recurring_dominant
+  preferred_themes:
+    - ai_chain
+    - new_energy
+
+capital:
+  secondary_gate_required: true
+  volume_ratio_min: 1.5
+  volume_ratio_max: 3.0
+  volume_ratio_reject_above: 5.0
+  turnover_pct_min: 3.0
+  turnover_pct_max: 8.0
+  require_positive_price_move: true
+  score_bonus:
+    northbound_net_buy_5d_gt: 0
+    main_inflow_5d_gt: 0
+
+technical:
+  secondary_gate_required: true
+  ma_windows:
+    - 5
+    - 10
+    - 20
+  require_close_above_ma5: true
+  require_bull_stack: true
+  breakout_lookback_days: 20
+  require_breakout_volume_confirmation: true
+  reject_patterns:
+    - consecutive_large_up_moves
+    - limit_up_chasing
+  max_consecutive_large_gain_days: 2
+  large_gain_threshold: 0.05
+
+scoring:
+  weights:
+    performance: 0.50
+    capital: 0.25
+    technical: 0.25
+  top_n_min: 5
+  top_n_max: 10

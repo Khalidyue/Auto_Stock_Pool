@@ -1,0 +1,13 @@
+profile_name: prod
+
+alerts:
+  min_candidates_warn: 3
+
+strategy:
+  scoring:
+    top_n_max: 10
+
+runtime:
+  storage:
+    enable_parquet_mirror: true
+    enable_duckdb_catalog: true

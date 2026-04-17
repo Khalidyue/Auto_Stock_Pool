@@ -1,0 +1,166 @@
+providers:
+  eastmoney_announcements_http:
+    capability: announcements
+    kind: http_json
+    schema: eastmoney_announcements_v1
+    enabled: false
+    stability_tier: dynamic_web
+    timestamp_timezone: Asia/Shanghai
+    fallback_on_empty: true
+    request:
+      method: GET
+      url: https://np-anotice-stock.eastmoney.com/api/security/ann
+      timeout_seconds: 8
+      params:
+        sr: -1
+        page_size: 100
+        page_index: 1
+        begin_time: "{start_ts}"
+        end_time: "{end_ts}"
+      data_path: data.list
+    retry:
+      max_attempts: 3
+      backoff_seconds: 1.5
+    cache:
+      enabled: true
+      ttl_seconds: 900
+      key_fields: [start_ts, end_ts]
+    notes:
+      - Dynamic web endpoint. Do not use as the only production truth source.
+      - Prefer exchange bulletins or terminal export as secondary/manual fallback.
+
+  eastmoney_market_bars_http:
+    capability: market_bars
+    kind: http_json
+    schema: eastmoney_market_bars_v1
+    enabled: false
+    stability_tier: api_like
+    timestamp_timezone: Asia/Shanghai
+    fallback_on_empty: true
+    request:
+      method: GET
+      url: https://push2his.eastmoney.com/api/qt/stock/kline/get
+      timeout_seconds: 8
+      params:
+        secid: "{instrument}"
+        beg: "{start_date}"
+        end: "{end_date}"
+        klt: 101
+        fqt: 0
+      data_path: data.klines
+    retry:
+      max_attempts: 3
+      backoff_seconds: 1.0
+    cache:
+      enabled: true
+      ttl_seconds: 1800
+      key_fields: [instrument, start_date, end_date]
+    notes:
+      - Response shape may change. Keep local_file fixture or vendor bar source as fallback.
+      - Strategy consumes only canonical OHLCV fields, never raw source columns.
+
+  eastmoney_capital_flow_http:
+    capability: capital_flow
+    kind: http_json
+    schema: eastmoney_capital_flow_v1
+    enabled: false
+    stability_tier: dynamic_web
+    timestamp_timezone: Asia/Shanghai
+    fallback_on_empty: true
+    request:
+      method: GET
+      url: https://push2.eastmoney.com/api/qt/stock/fflow/daykline/get
+      timeout_seconds: 8
+      params:
+        secid: "{instrument}"
+        beg: "{start_date}"
+        end: "{end_date}"
+      data_path: data.klines
+    retry:
+      max_attempts: 3
+      backoff_seconds: 1.5
+    cache:
+      enabled: true
+      ttl_seconds: 1800
+      key_fields: [instrument, start_date, end_date]
+    notes:
+      - Main-force fields are vendor-defined. Cross-provider use must be versioned and reviewed.
+      - If unavailable, keep candidates pending secondary verification instead of auto-passing.
+
+  hkex_northbound_http:
+    capability: northbound
+    kind: http_json
+    schema: hkex_northbound_v1
+    enabled: false
+    stability_tier: official_structured
+    timestamp_timezone: Asia/Shanghai
+    fallback_on_empty: true
+    request:
+      method: GET
+      url: https://www3.hkexnews.hk/sdw/search/mutualmarket_c.aspx
+      timeout_seconds: 8
+      params:
+        t: "{trade_date}"
+      data_path: data.records
+    retry:
+      max_attempts: 3
+      backoff_seconds: 1.5
+    cache:
+      enabled: true
+      ttl_seconds: 3600
+      key_fields: [trade_date]
+    notes:
+      - Official source is structurally better than scraped summaries, but schema still needs monitoring.
+      - Manual import from terminal or exchange export remains the safe fallback.
+
+  manual_announcements_import:
+    capability: announcements
+    kind: local_file
+    schema: canonical_announcements_v1
+    enabled: true
+    stability_tier: manual_import
+    options:
+      path: runtime/manual/announcements.json
+    cache:
+      enabled: false
+    notes:
+      - Recommended fallback when dynamic announcement endpoints fail.
+
+  manual_market_bars_import:
+    capability: market_bars
+    kind: local_file
+    schema: canonical_market_bars_v1
+    enabled: true
+    stability_tier: manual_import
+    options:
+      path: runtime/manual/market_bars.csv
+    cache:
+      enabled: false
+    notes:
+      - Supports broker/terminal exports without leaking raw columns into strategy code.
+
+  manual_capital_flow_import:
+    capability: capital_flow
+    kind: local_file
+    schema: canonical_capital_flow_v1
+    enabled: true
+    stability_tier: manual_import
+    options:
+      path: runtime/manual/capital_flow.csv
+    cache:
+      enabled: false
+    notes:
+      - Use when main-force or turnover fields are only available via analyst terminal export.
+
+  manual_northbound_import:
+    capability: northbound
+    kind: local_file
+    schema: canonical_northbound_v1
+    enabled: true
+    stability_tier: manual_import
+    options:
+      path: runtime/manual/northbound.csv
+    cache:
+      enabled: false
+    notes:
+      - Safe fallback when web summary pages are unavailable or inconsistent.

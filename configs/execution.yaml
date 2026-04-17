@@ -1,0 +1,6 @@
+mode: paper
+enable_live_trading: false
+broker_adapter: mock
+default_price_reference: next_open_mock
+default_sizing_rule_id: equal_weight_top_n
+max_open_positions: 10

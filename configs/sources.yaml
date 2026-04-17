@@ -1,0 +1,71 @@
+calendar:
+  primary:
+    kind: local_file
+    path: tests/fixtures/source/calendar.csv
+  secondary:
+    kind: disabled
+  manual_import:
+    kind: disabled
+
+universe:
+  primary:
+    kind: local_file
+    path: tests/fixtures/source/universe.csv
+  secondary:
+    kind: disabled
+  manual_import:
+    kind: disabled
+
+announcements:
+  primary:
+    kind: local_file
+    path: tests/fixtures/source/announcements.json
+  secondary:
+    kind: disabled
+  manual_import:
+    kind: disabled
+
+fundamentals:
+  primary:
+    kind: local_file
+    path: tests/fixtures/source/fundamentals.json
+  secondary:
+    kind: disabled
+  manual_import:
+    kind: disabled
+
+market_bars:
+  primary:
+    kind: local_file
+    path: tests/fixtures/source/market.csv
+  secondary:
+    kind: disabled
+  manual_import:
+    kind: disabled
+
+capital_flow:
+  primary:
+    kind: local_file
+    path: tests/fixtures/source/capital_flow.csv
+  secondary:
+    kind: disabled
+  manual_import:
+    kind: disabled
+
+northbound:
+  primary:
+    kind: local_file
+    path: tests/fixtures/source/northbound.csv
+  secondary:
+    kind: disabled
+  manual_import:
+    kind: disabled
+
+verification_import:
+  primary:
+    kind: local_file
+    path: tests/fixtures/source/verification.csv
+  secondary:
+    kind: disabled
+  manual_import:
+    kind: disabled

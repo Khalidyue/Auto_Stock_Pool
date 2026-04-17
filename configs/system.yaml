@@ -1,0 +1,37 @@
+logging:
+  level: INFO
+  audit_jsonl: true
+
+paths:
+  runtime_dir: runtime
+  raw_dir: runtime/raw
+  normalized_dir: runtime/normalized
+  features_dir: runtime/features
+  replay_dir: runtime/replay
+  candidates_dir: runtime/candidates
+  backtests_dir: runtime/backtests
+  dry_run_dir: runtime/dry_run
+  logs_dir: runtime/logs
+  manifests_dir: runtime/manifests
+
+retry:
+  max_attempts: 3
+  backoff_seconds: 2
+
+alerts:
+  min_candidates_warn: 1
+  max_pending_ratio_warn: 0.75
+  stale_hours_warn: 24
+  candidate_publish_delay_minutes: 15
+
+scheduler:
+  pre_open_verification_cutoff: "09:25"
+  stages:
+    - calendar_sync
+    - source_ingest
+    - normalize_and_cache
+    - primary_filter_and_rank
+    - next_day_secondary_verification
+    - candidate_publish
+    - paper_order_preview
+    - post_run_audit

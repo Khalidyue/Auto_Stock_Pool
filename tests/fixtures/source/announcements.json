@@ -1,0 +1,46 @@
+[
+  {
+    "announcement_id": "ann_002463_20260417",
+    "symbol": "SZSE.002463",
+    "announcement_type": "earnings_forecast",
+    "publish_ts": "2026-04-17T08:00:00",
+    "report_period": "2026Q1",
+    "headline": "沪电股份一季报预增公告",
+    "source": "sample_terminal",
+    "raw_ref": "deep-research-report#002463",
+    "effective_trade_date": "2026-04-17"
+  },
+  {
+    "announcement_id": "ann_300037_20260417",
+    "symbol": "SZSE.300037",
+    "announcement_type": "earnings_forecast",
+    "publish_ts": "2026-04-17T08:00:00",
+    "report_period": "2026Q1",
+    "headline": "新宙邦一季报预增公告",
+    "source": "sample_terminal",
+    "raw_ref": "deep-research-report#300037",
+    "effective_trade_date": "2026-04-17"
+  },
+  {
+    "announcement_id": "ann_001309_20260417",
+    "symbol": "SZSE.001309",
+    "announcement_type": "earnings_forecast",
+    "publish_ts": "2026-04-17T08:00:00",
+    "report_period": "2026Q1",
+    "headline": "德明利一季报预增公告",
+    "source": "sample_terminal",
+    "raw_ref": "deep-research-report#001309",
+    "effective_trade_date": "2026-04-17"
+  },
+  {
+    "announcement_id": "ann_300458_20260417",
+    "symbol": "SZSE.300458",
+    "announcement_type": "earnings_forecast",
+    "publish_ts": "2026-04-17T08:00:00",
+    "report_period": "2026Q1",
+    "headline": "全志科技一季报预增公告",
+    "source": "sample_terminal",
+    "raw_ref": "deep-research-report#300458",
+    "effective_trade_date": "2026-04-17"
+  }
+]

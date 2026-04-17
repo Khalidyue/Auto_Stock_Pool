@@ -1,0 +1,5 @@
+symbol,trade_date,volume_ratio,turnover_pct,net_main_inflow_5d,price_change_pct,source,source_group
+SZSE.002463,2026-04-17,2.10,0.052,12000000,0.034,local_capital,terminal_a
+SZSE.300037,2026-04-17,1.90,0.061,8000000,0.041,local_capital,terminal_a
+SZSE.001309,2026-04-17,2.70,0.075,5000000,0.067,local_capital,terminal_a
+SZSE.300458,2026-04-17,2.00,0.040,-1000000,0.020,local_capital,terminal_a

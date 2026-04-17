@@ -1,0 +1,50 @@
+[
+  {
+    "symbol": "SZSE.002463",
+    "report_period": "2026Q1",
+    "as_of_date": "2026-04-17",
+    "net_profit_yoy_lower": 0.65,
+    "growth_reason_tags": "demand_expansion|product_mix_upgrade",
+    "revenue_trend_score": 0.90,
+    "profit_quality_flags": "",
+    "source": "sample_terminal",
+    "confidence": 0.95,
+    "raw_ref": "deep-research-report#002463"
+  },
+  {
+    "symbol": "SZSE.300037",
+    "report_period": "2026Q1",
+    "as_of_date": "2026-04-17",
+    "net_profit_yoy_lower": 1.00,
+    "growth_reason_tags": "demand_expansion|margin_improve",
+    "revenue_trend_score": 0.88,
+    "profit_quality_flags": "",
+    "source": "sample_terminal",
+    "confidence": 0.93,
+    "raw_ref": "deep-research-report#300037"
+  },
+  {
+    "symbol": "SZSE.001309",
+    "report_period": "2026Q1",
+    "as_of_date": "2026-04-17",
+    "net_profit_yoy_lower": 1.30,
+    "growth_reason_tags": "scale_effect|demand_expansion",
+    "revenue_trend_score": 0.82,
+    "profit_quality_flags": "",
+    "source": "sample_terminal",
+    "confidence": 0.90,
+    "raw_ref": "deep-research-report#001309"
+  },
+  {
+    "symbol": "SZSE.300458",
+    "report_period": "2026Q1",
+    "as_of_date": "2026-04-17",
+    "net_profit_yoy_lower": 0.70,
+    "growth_reason_tags": "base_effect",
+    "revenue_trend_score": 0.50,
+    "profit_quality_flags": "non_recurring_dominant",
+    "source": "sample_terminal",
+    "confidence": 0.70,
+    "raw_ref": "deep-research-report#300458"
+  }
+]

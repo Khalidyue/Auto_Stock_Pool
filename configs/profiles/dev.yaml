@@ -1,0 +1,8 @@
+profile_name: dev
+
+alerts:
+  min_candidates_warn: 1
+
+strategy:
+  scoring:
+    top_n_max: 10
