@@ -6,13 +6,13 @@ import io
 import json
 from dataclasses import is_dataclass
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 from typing import Any, Iterable
 
 from auto_stock_pool.config.schema import AppConfig
 from auto_stock_pool.domain.models import serialize_value
 from auto_stock_pool.interfaces.storage import FileArtifactStore
 from auto_stock_pool.storage.catalog import ArtifactRecord, StoreContext, relative_to
+from auto_stock_pool.storage.locking import atomic_write_bytes, file_lock
 
 
 class ManagedArtifactStore(FileArtifactStore):
@@ -80,14 +80,16 @@ class ManagedArtifactStore(FileArtifactStore):
     def flush_catalog(self) -> None:
         manifest_path = self.base_dir / self.config.runtime.storage.artifact_manifest_path
         manifest_path.parent.mkdir(parents=True, exist_ok=True)
-        existing = self._read_json_file(manifest_path)
-        existing_records = existing if isinstance(existing, list) else []
-        existing_records.extend(record.to_dict() for record in self._records)
-        self._write_bytes(
-            manifest_path,
-            json.dumps(existing_records, ensure_ascii=False, indent=2).encode("utf-8"),
-            record_write=False,
-        )
+        with file_lock(manifest_path):
+            existing = self._read_json_file(manifest_path)
+            existing_records = existing if isinstance(existing, list) else []
+            existing_records.extend(record.to_dict() for record in self._records)
+            self._write_bytes(
+                manifest_path,
+                json.dumps(existing_records, ensure_ascii=False, indent=2).encode("utf-8"),
+                record_write=False,
+                use_lock=False,
+            )
         if self.config.runtime.storage.enable_duckdb_catalog:
             self._flush_duckdb_catalog()
         self._catalog_flushed = True
@@ -144,22 +146,27 @@ class ManagedArtifactStore(FileArtifactStore):
         writer.writerows(rows)
         return buffer.getvalue().encode("utf-8")
 
-    def _write_bytes(self, path: Path, data: bytes, *, record_write: bool = True) -> str:
+    def _write_bytes(
+        self,
+        path: Path,
+        data: bytes,
+        *,
+        record_write: bool = True,
+        use_lock: bool = True,
+    ) -> str:
         path.parent.mkdir(parents=True, exist_ok=True)
+        existed = path.exists()
         if path.exists():
             existing = path.read_bytes()
             if existing == data:
                 return "reused"
         if not self.config.runtime.storage.atomic_writes:
             path.write_bytes(data)
-            return "updated" if path.exists() else "created"
-        with NamedTemporaryFile(delete=False, dir=path.parent) as handle:
-            temp_path = Path(handle.name)
-            handle.write(data)
-        temp_path.replace(path)
+            return "updated" if existed else "created"
+        atomic_write_bytes(path, data, use_lock=use_lock)
         if not record_write:
-            return "updated" if path.exists() else "created"
-        return "updated" if path.exists() else "created"
+            return "updated" if existed else "created"
+        return "updated" if existed else "created"
 
     def _write_parquet_mirror(self, source_path: Path, rows: list[dict[str, Any]]) -> str | None:
         try:

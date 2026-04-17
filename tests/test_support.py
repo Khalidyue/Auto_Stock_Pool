@@ -4,7 +4,7 @@ import csv
 import json
 import shutil
 import sys
-import tempfile
+import uuid
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterator
@@ -31,13 +31,17 @@ if str(SRC) not in sys.path:
 
 @contextmanager
 def temporary_workspace() -> Iterator[Path]:
-    with tempfile.TemporaryDirectory() as temp_dir:
-        workspace = Path(temp_dir)
+    scratch_root = ROOT / "tests" / ".tmp_workspaces"
+    scratch_root.mkdir(parents=True, exist_ok=True)
+    workspace = scratch_root / f"workspace_{uuid.uuid4().hex}"
+    try:
         shutil.copytree(ROOT / "configs", workspace / "configs")
         shutil.copytree(FIXTURE_SOURCE, workspace / "tests" / "fixtures" / "source")
         for relative_path in RUNTIME_SUBDIRS:
             (workspace / relative_path).mkdir(parents=True, exist_ok=True)
         yield workspace
+    finally:
+        shutil.rmtree(workspace, ignore_errors=True)
 
 
 def read_json(path: Path) -> object:

@@ -13,11 +13,12 @@ class AuditLogger:
         self.path = path
         self._rows: list[dict[str, Any]] = []
 
-    def emit(self, event_type: str, **payload: Any) -> None:
+    def emit(self, event_type: str, level: str = "INFO", **payload: Any) -> None:
         self._rows.append(
             {
                 "ts": datetime.now(timezone.utc).isoformat(),
                 "event_type": event_type,
+                "level": level,
                 **payload,
             }
         )
