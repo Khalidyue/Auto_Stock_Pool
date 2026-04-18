@@ -164,3 +164,47 @@ providers:
       enabled: false
     notes:
       - Safe fallback when web summary pages are unavailable or inconsistent.
+
+  eastmoney_intraday_minute_http:
+    capability: intraday_events
+    kind: http_json
+    schema: eastmoney_intraday_minute_v1
+    enabled: false
+    stability_tier: api_like
+    timestamp_timezone: Asia/Shanghai
+    fallback_on_empty: true
+    request:
+      method: GET
+      url: https://push2his.eastmoney.com/api/qt/stock/trends2/get
+      timeout_seconds: 8
+      params:
+        secid: "{instrument}"
+        beg: "{trade_date}"
+        end: "{trade_date}"
+        fields1: f1,f2,f3,f4,f5,f6,f7,f8
+        fields2: f51,f52,f53,f54,f55,f56,f57,f58
+      data_path: data.trends
+    retry:
+      max_attempts: 3
+      backoff_seconds: 1.0
+    cache:
+      enabled: true
+      ttl_seconds: 180
+      key_fields: [instrument, trade_date]
+      allow_stale_on_error: true
+    notes:
+      - Minute-bar provider for small watchlists only.
+      - Must map to canonical intraday event rows before entering the session state machine.
+
+  manual_intraday_events_import:
+    capability: intraday_events
+    kind: local_file
+    schema: canonical_intraday_events_v1
+    enabled: true
+    stability_tier: manual_import
+    options:
+      path: runtime/manual/intraday_events_{trade_date}.jsonl
+    cache:
+      enabled: false
+    notes:
+      - Manual fallback for intraday session events when the real minute provider is unavailable.

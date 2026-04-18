@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from auto_stock_pool.config.schema import ExecutionConfig
-from auto_stock_pool.domain.enums import CandidateState, ExecutionMode
-from auto_stock_pool.domain.models import CandidateRecord, PaperOrderIntent
+from ..config.schema import ExecutionConfig
+from ..domain.enums import CandidateState, ExecutionMode
+from ..domain.models import CandidateRecord, PaperOrderIntent
 
 
 def ensure_paper_execution_only(config: ExecutionConfig) -> None:

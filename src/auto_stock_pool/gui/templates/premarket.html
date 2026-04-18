@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% import "_helpers.html" as ui %}
+
+{% block content %}
+  <section class="summary-grid">
+    <article class="summary-card">
+      <p class="kicker">Watchlist Size</p>
+      <p class="metric">{{ payload.summary.watchlist_size }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Approved Candidates</p>
+      <p class="metric">{{ payload.summary.approved_candidates }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Manual Review Items</p>
+      <p class="metric">{{ payload.summary.manual_review_count }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Seed Artifact</p>
+      <p class="metric mono">{{ payload.paths.session_seed }}</p>
+    </article>
+  </section>
+
+  <section class="split-grid">
+    <article class="content-card">
+      <div>
+        <h2>Premarket Commands</h2>
+        <p class="muted">These forms trigger the existing daily and seed-building jobs for the current context.</p>
+      </div>
+      <form class="job-form" data-api-post="{{ url_for('job_api', job_name='run-daily') }}">
+        {{ ui.context_hidden(shell) }}
+        <button type="submit">Run Daily</button>
+        <div class="form-result js-form-result">run-daily will reuse the current trade date and verification date.</div>
+      </form>
+      <form class="job-form" data-api-post="{{ url_for('job_api', job_name='re-verify') }}">
+        {{ ui.context_hidden(shell) }}
+        <button type="submit">Re-Verify</button>
+        <div class="form-result js-form-result">Use this after verification inputs or manual review resolution change.</div>
+      </form>
+      <form class="job-form" data-api-post="{{ url_for('job_api', job_name='build-premarket-seed') }}">
+        {{ ui.context_hidden(shell) }}
+        <button type="submit">Build Premarket Seed</button>
+        <div class="form-result js-form-result">Generates the intraday watchlist seed for the current trade date.</div>
+      </form>
+    </article>
+
+    <article class="content-card">
+      <div>
+        <h2>Artifacts</h2>
+        <p class="muted">Premarket views are rendered from JSON artifacts, not markdown summaries.</p>
+      </div>
+      <div class="path-list mono">
+        <code>{{ payload.paths.session_seed }}</code>
+        <code>{{ payload.paths.manual_review }}</code>
+        <code>{{ payload.paths.provisional }}</code>
+        <code>{{ payload.paths.verified }}</code>
+      </div>
+      {% if not payload.available %}
+        <div class="empty-state">
+          <p>No session seed is available for the current context.</p>
+          <p class="muted">Run <code>run-daily</code> and <code>build-premarket-seed</code> first, then reload this page.</p>
+        </div>
+      {% endif %}
+    </article>
+  </section>
+
+  <section class="content-card">
+    <div>
+      <h2>Session Seed / Watchlist</h2>
+      <p class="muted">Static score, seed tier, rationale, and risk tags are taken from the current <code>session_seed</code>.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Seed Tier</th>
+            <th>Candidate State</th>
+            <th>Static Score</th>
+            <th>Risk Flags</th>
+            <th>Rationale</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in payload.records %}
+            <tr>
+              <td class="mono">{{ row.symbol }}</td>
+              <td>{{ row.seed_tier }}</td>
+              <td>{{ row.candidate_state }}</td>
+              <td>{{ row.static_score }}</td>
+              <td>{{ ui.list_text(row.risk_flags) }}</td>
+              <td>{{ ui.list_text(row.rationale) }}</td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="6" class="muted">No watchlist rows available yet.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-card">
+    <div>
+      <h2>Manual Review Queue</h2>
+      <p class="muted">Any unresolved verification or provider conflict should be handled here before intraday usage.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Required Action</th>
+            <th>Reason Codes</th>
+            <th>Missing Fields</th>
+            <th>Re-Verify Command</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in payload.manual_review.get('items', []) %}
+            <tr>
+              <td class="mono">{{ item.symbol }}</td>
+              <td>{{ item.required_action }}</td>
+              <td>{{ ui.list_text(item.reason_codes) }}</td>
+              <td>{{ ui.list_text(item.missing_fields) }}</td>
+              <td class="mono">{{ item.reverify_command }}</td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="5" class="muted">No manual review items for the current context.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{
+  "action_id": "35a74c17a3270706",
+  "trade_date": "2026-04-17",
+  "action_ts": "2026-04-17T11:47:37.617750+00:00",
+  "operator_id": "desk-final",
+  "action_type": "escalate_alert",
+  "symbol": "SZSE.002463",
+  "event_time": "2026-04-17T10:10:00+08:00",
+  "alert_tier": "defense",
+  "target_key": "SZSE.002463|2026-04-17T10:10:00+08:00|defense",
+  "reason_codes": [
+    "MANUAL_DEFENSE_ESCALATION"
+  ],
+  "source_refs": [
+    "operator_note:desk-final"
+  ],
+  "note": ""
+}

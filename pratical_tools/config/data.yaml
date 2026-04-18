@@ -1,0 +1,12 @@
+fixture:
+  universe_path: tests/fixtures/source/universe.csv
+  market_path: tests/fixtures/source/market.csv
+  fundamentals_path: tests/fixtures/source/fundamentals.json
+  capital_path: tests/fixtures/source/capital_flow.csv
+  northbound_path: tests/fixtures/source/northbound.csv
+  intraday_path: tests/fixtures/intraday/session_events_{trade_date}.jsonl
+tushare:
+  token_env: TUSHARE_TOKEN
+  lookback_days: 40
+akshare:
+  intraday_period: "1"

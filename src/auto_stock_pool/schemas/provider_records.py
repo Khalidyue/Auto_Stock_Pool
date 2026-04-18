@@ -15,6 +15,7 @@ REQUIRED_FIELDS: dict[str, set[str]] = {
     "capital_flow": {"symbol", "trade_date"},
     "northbound": {"symbol", "trade_date"},
     "verification_import": {"symbol", "selection_trade_date", "verification_session_date"},
+    "intraday_events": {"symbol", "trade_date", "event_time", "last_price"},
 }
 
 
@@ -216,6 +217,93 @@ def _hkex_northbound(record: dict[str, Any], provider_name: str) -> dict[str, An
     }
 
 
+def _canonical_intraday_event(record: dict[str, Any], provider_name: str) -> dict[str, Any]:
+    event_time = _as_timestamp(_extract(record, "event_time", "timestamp"))
+    trade_date = _as_date(_extract(record, "trade_date") or event_time[:10])
+    reference_price = _as_float(_extract(record, "reference_price", "pre_close", "prev_close"))
+    last_price = _as_float(_extract(record, "last_price", "close", "price")) or 0.0
+    if reference_price is None:
+        reference_price = last_price
+    volume_ratio = _as_float(_extract(record, "volume_ratio"))
+    turnover_pct = _as_float(_extract(record, "turnover_pct"))
+    flow_strength = _as_float(_extract(record, "flow_strength"))
+    breakout_confirmed = _extract(record, "breakout_confirmed")
+    if breakout_confirmed in (None, ""):
+        breakout_confirmed = last_price > reference_price * 1.02 and (volume_ratio or 0.0) >= 1.5
+    return {
+        "event_id": str(_extract(record, "event_id") or f"{_normalize_symbol(_extract(record, 'symbol'))}:{event_time}"),
+        "symbol": _normalize_symbol(_extract(record, "symbol")),
+        "trade_date": trade_date,
+        "event_time": event_time,
+        "ingest_time": _as_timestamp(_extract(record, "ingest_time")) or event_time,
+        "event_type": str(_extract(record, "event_type") or "minute_bar"),
+        "last_price": last_price,
+        "reference_price": reference_price,
+        "volume_ratio": volume_ratio,
+        "turnover_pct": turnover_pct,
+        "flow_strength": flow_strength,
+        "breakout_confirmed": _as_bool(breakout_confirmed),
+        "is_suspended": _as_bool(_extract(record, "is_suspended")),
+        "source": str(_extract(record, "source") or provider_name),
+        "source_refs": _extract(record, "source_refs") or [f"{provider_name}:{trade_date}:{event_time}"],
+        "reason_codes": _extract(record, "reason_codes") or [],
+        "attributes": _extract(record, "attributes") or {},
+        "open": _as_float(_extract(record, "open", "attributes.open")),
+        "high": _as_float(_extract(record, "high", "attributes.high")),
+        "low": _as_float(_extract(record, "low", "attributes.low")),
+        "amount": _as_float(_extract(record, "amount", "attributes.amount")),
+        "volume": _as_float(_extract(record, "volume", "attributes.volume")),
+    }
+
+
+def _eastmoney_intraday_minute(record: dict[str, Any], provider_name: str) -> dict[str, Any]:
+    raw_parts = _split_raw_csv(record)
+    raw_time = _extract(record, "event_time", "timestamp", "time") or (raw_parts[0] if len(raw_parts) > 0 else "")
+    event_time = _as_timestamp(raw_time)
+    trade_date = _as_date(_extract(record, "trade_date") or event_time[:10])
+    open_price = _as_float(_extract(record, "open") or (raw_parts[1] if len(raw_parts) > 1 else None)) or 0.0
+    close_price = _as_float(_extract(record, "close") or (raw_parts[2] if len(raw_parts) > 2 else None)) or 0.0
+    high_price = _as_float(_extract(record, "high") or (raw_parts[3] if len(raw_parts) > 3 else None)) or close_price
+    low_price = _as_float(_extract(record, "low") or (raw_parts[4] if len(raw_parts) > 4 else None)) or close_price
+    volume = _as_float(_extract(record, "volume") or (raw_parts[5] if len(raw_parts) > 5 else None)) or 0.0
+    amount = _as_float(_extract(record, "amount") or (raw_parts[6] if len(raw_parts) > 6 else None)) or 0.0
+    reference_price = _as_float(_extract(record, "pre_close", "reference_price", "prev_close"))
+    if reference_price is None:
+        reference_price = open_price or close_price
+    turnover_pct = _as_float(_extract(record, "turnover_pct"))
+    volume_ratio = _as_float(_extract(record, "volume_ratio"))
+    if volume_ratio is None and volume:
+        volume_ratio = round(volume / max(volume, 1.0), 4)
+    flow_strength = _as_float(_extract(record, "flow_strength"))
+    if flow_strength is None and reference_price:
+        flow_strength = max(0.0, min(((close_price / reference_price) - 1.0) * 5.0, 1.0))
+    breakout_confirmed = close_price >= max(open_price, high_price * 0.997) and (volume_ratio or 0.0) >= 1.2
+    return {
+        "event_id": str(_extract(record, "event_id") or f"{_normalize_symbol(_extract(record, 'symbol', 'code'))}:{event_time}"),
+        "symbol": _normalize_symbol(_extract(record, "symbol", "code")),
+        "trade_date": trade_date,
+        "event_time": event_time,
+        "ingest_time": _as_timestamp(_extract(record, "ingest_time")) or event_time,
+        "event_type": "minute_bar",
+        "last_price": close_price,
+        "reference_price": reference_price,
+        "volume_ratio": volume_ratio,
+        "turnover_pct": turnover_pct or 0.0,
+        "flow_strength": flow_strength or 0.0,
+        "breakout_confirmed": breakout_confirmed,
+        "is_suspended": _as_bool(_extract(record, "is_suspended")),
+        "source": provider_name,
+        "source_refs": [f"{provider_name}:{trade_date}:{event_time}"],
+        "reason_codes": _extract(record, "reason_codes") or [],
+        "attributes": _extract(record, "attributes") or {},
+        "open": open_price,
+        "high": high_price,
+        "low": low_price,
+        "amount": amount,
+        "volume": volume,
+    }
+
+
 def _canonical_passthrough(record: dict[str, Any], provider_name: str, capability: str) -> dict[str, Any]:
     mapped = dict(record)
     if capability in {"universe", "fundamentals", "verification_import", "calendar"}:
@@ -241,6 +329,8 @@ SCHEMA_MAPPERS: dict[str, Callable[[dict[str, Any], str], dict[str, Any]]] = {
     "eastmoney_capital_flow_v1": _eastmoney_capital,
     "canonical_northbound_v1": _canonical_northbound,
     "hkex_northbound_v1": _hkex_northbound,
+    "canonical_intraday_events_v1": _canonical_intraday_event,
+    "eastmoney_intraday_minute_v1": _eastmoney_intraday_minute,
 }
 
 
@@ -274,6 +364,9 @@ def _validate(capability: str, rows: list[dict[str, Any]]) -> None:
             volume_ratio = row.get("volume_ratio")
             if volume_ratio is not None and volume_ratio < 0:
                 raise ProviderDataError("Capital flow volume_ratio cannot be negative.")
+        if capability == "intraday_events":
+            if row["last_price"] <= 0:
+                raise ProviderDataError("Intraday event last_price must be positive.")
     if missing_examples:
         raise ProviderDataError(
             f"{capability} rows missing required fields: {'; '.join(missing_examples[:3])}"

@@ -7,15 +7,24 @@ from typing import Any
 
 import yaml
 
-from auto_stock_pool.config.schema import (
+from .schema import (
     AlertsConfig,
     AppConfig,
     BacktestConfig,
     CapitalConfig,
     ExecutionConfig,
+    IntradayAlertConfig,
+    IntradayConfig,
+    IntradayOperatorConfig,
+    IntradayReplayConfig,
+    IntradayRecommendationConfig,
+    IntradayScoringConfig,
+    IntradaySessionConfig,
+    IntradayStateMachineConfig,
     LoggingConfig,
     PathsConfig,
     PerformanceConfig,
+    PremarketSeedConfig,
     RetryConfig,
     RuntimeConfig,
     RuntimeObservabilityConfig,
@@ -30,7 +39,7 @@ from auto_stock_pool.config.schema import (
     TechnicalConfig,
     UniverseConfig,
 )
-from auto_stock_pool.domain.enums import ExecutionMode
+from ..domain.enums import ExecutionMode
 
 
 REQUIRED_STRATEGY_KEYS = [
@@ -128,6 +137,8 @@ def _build_config(base_dir: Path, profile: str, data: dict[str, Any]) -> AppConf
         "strategy": strategy_data,
         "backtest": data["backtest"],
         "execution": data["execution"],
+        "premarket": data["premarket"],
+        "intraday": data["intraday"],
     }
     config_hash = hashlib.sha256(
         json.dumps(config_payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
@@ -142,6 +153,16 @@ def _build_config(base_dir: Path, profile: str, data: dict[str, Any]) -> AppConf
         strategy=strategy,
         backtest=BacktestConfig(**data["backtest"]),
         execution=execution,
+        premarket=PremarketSeedConfig(**data["premarket"]),
+        intraday=IntradayConfig(
+            session=IntradaySessionConfig(**data["intraday"]["session"]),
+            state_machine=IntradayStateMachineConfig(**data["intraday"]["state_machine"]),
+            scoring=IntradayScoringConfig(**data["intraday"]["scoring"]),
+            alerts=IntradayAlertConfig(**data["intraday"]["alerts"]),
+            recommendations=IntradayRecommendationConfig(**data["intraday"].get("recommendations", {})),
+            replay=IntradayReplayConfig(**data["intraday"]["replay"]),
+            operator=IntradayOperatorConfig(**data["intraday"].get("operator", {})),
+        ),
         config_hash=config_hash,
     )
 
@@ -155,6 +176,8 @@ def load_app_config(base_dir: str | Path, profile: str = "dev") -> AppConfig:
         "strategy": _load_yaml(root / "configs" / "strategy" / "performance_capital_technical.yaml"),
         "backtest": _load_yaml(root / "configs" / "backtest.yaml"),
         "execution": _load_yaml(root / "configs" / "execution.yaml"),
+        "premarket": _load_yaml(root / "configs" / "premarket" / "seed.yaml"),
+        "intraday": _load_yaml(root / "configs" / "intraday" / "session.yaml"),
     }
     profile_path = root / "configs" / "profiles" / f"{profile}.yaml"
     if profile_path.exists():

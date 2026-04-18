@@ -1,0 +1,13 @@
+{
+  "trade_date": "2026-04-17",
+  "run_id": "intraday_20260417_20260418074912",
+  "candidate_alert_count_before_policy": 6,
+  "emitted_alert_count_after_policy": 4,
+  "suppressed_alert_count": 2,
+  "cooldown_suppressed_count": 0,
+  "dedupe_suppressed_count": 1,
+  "source_issue_suppressed_count": 0,
+  "operator_suppressed_count": 0,
+  "recommendation_count": 4,
+  "noise_reduction_ratio": 0.3333
+}

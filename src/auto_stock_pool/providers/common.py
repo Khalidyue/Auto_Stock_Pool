@@ -19,6 +19,18 @@ def read_local_records(path: Path) -> list[dict[str, Any]]:
         if isinstance(payload, dict):
             return [payload]
         raise ProviderFetchError(f"Unsupported JSON payload type: {type(payload)!r}")
+    if path.suffix.lower() == ".jsonl":
+        rows: list[dict[str, Any]] = []
+        with path.open("r", encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if not line:
+                    continue
+                payload = json.loads(line)
+                if not isinstance(payload, dict):
+                    raise ProviderFetchError(f"Unsupported JSONL payload type: {type(payload)!r}")
+                rows.append(payload)
+        return rows
     if path.suffix.lower() == ".csv":
         with path.open("r", encoding="utf-8", newline="") as handle:
             return list(csv.DictReader(handle))

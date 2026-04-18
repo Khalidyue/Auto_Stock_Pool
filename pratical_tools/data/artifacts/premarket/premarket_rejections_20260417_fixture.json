@@ -1,0 +1,87 @@
+{
+  "config_hash": "d92b25f6a253",
+  "config_version": "v1",
+  "generated_at": "2026-04-18T09:17:14.533795+00:00",
+  "data_mode": "fixture",
+  "payload": [
+    {
+      "symbol": "300037.SZ",
+      "name": "新宙邦",
+      "sector": "new_energy",
+      "sector_type": "industry",
+      "reject_reasons": [
+        "CONSECUTIVE_LARGE_GAIN_DAYS_EXCEEDED"
+      ],
+      "selected_reasons": [
+        "net_profit_yoy=100.00",
+        "revenue_yoy=0.88",
+        "revenue_growth_bonus",
+        "close_above_ma5",
+        "bull_stack",
+        "breakout_confirmed",
+        "breakout_with_volume",
+        "volume_ratio=1.90",
+        "turnover_rate=6.10",
+        "pct_chg=4.10",
+        "volume_ratio=1.90",
+        "turnover_rate=6.10",
+        "main_inflow_bonus"
+      ]
+    },
+    {
+      "symbol": "001309.SZ",
+      "name": "德明利",
+      "sector": "ai_chain",
+      "sector_type": "industry",
+      "reject_reasons": [
+        "NET_PROFIT_YOY_BELOW_50.0"
+      ],
+      "selected_reasons": [
+        "close_above_ma5",
+        "bull_stack",
+        "breakout_confirmed",
+        "breakout_with_volume",
+        "volume_ratio=2.70",
+        "turnover_rate=7.50",
+        "pct_chg=6.70",
+        "consecutive_large_gain_days=0",
+        "volume_ratio=2.70",
+        "turnover_rate=7.50",
+        "main_inflow_bonus",
+        "northbound_bonus"
+      ]
+    },
+    {
+      "symbol": "300458.SZ",
+      "name": "全志科技",
+      "sector": "ai_chain",
+      "sector_type": "industry",
+      "reject_reasons": [
+        "non_recurring_dominant"
+      ],
+      "selected_reasons": [
+        "close_above_ma5",
+        "bull_stack",
+        "breakout_confirmed",
+        "breakout_with_volume",
+        "volume_ratio=2.00",
+        "turnover_rate=4.00",
+        "pct_chg=2.00",
+        "consecutive_large_gain_days=0",
+        "volume_ratio=2.00",
+        "turnover_rate=4.00"
+      ]
+    },
+    {
+      "symbol": "600777.SH",
+      "name": "示例ST",
+      "sector": "legacy",
+      "sector_type": "industry",
+      "reject_reasons": [
+        "ST_EXCLUDED",
+        "FINANCIAL_MISSING_FAIL_CLOSED"
+      ],
+      "selected_reasons": []
+    }
+  ]
+}

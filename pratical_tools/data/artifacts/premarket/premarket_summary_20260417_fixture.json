@@ -1,0 +1,14 @@
+{
+  "config_hash": "d92b25f6a253",
+  "config_version": "v1",
+  "generated_at": "2026-04-18T09:17:14.533795+00:00",
+  "data_mode": "fixture",
+  "payload": {
+    "trade_date": "2026-04-17",
+    "candidate_count": 1,
+    "rejection_count": 4,
+    "top_symbols": [
+      "002463.SZ"
+    ]
+  }
+}

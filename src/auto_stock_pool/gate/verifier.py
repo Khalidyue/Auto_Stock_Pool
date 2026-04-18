@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from auto_stock_pool.config.schema import StrategyConfig
-from auto_stock_pool.domain.enums import CandidateState, GateStatus, GateType
-from auto_stock_pool.domain.models import CandidateRecord, SecondaryVerificationRecord, VerificationResult
-from auto_stock_pool.gate.checklist import evaluate_capital_gate, evaluate_technical_gate, missing_critical_fields
-from auto_stock_pool.orchestration.state import transition_candidate_state
+from ..config.schema import StrategyConfig
+from ..domain.enums import CandidateState, GateStatus, GateType
+from ..domain.models import CandidateRecord, SecondaryVerificationRecord, VerificationResult
+from ..gate.checklist import evaluate_capital_gate, evaluate_technical_gate, missing_critical_fields
+from ..orchestration.state import transition_candidate_state
 
 
 @dataclass(slots=True)

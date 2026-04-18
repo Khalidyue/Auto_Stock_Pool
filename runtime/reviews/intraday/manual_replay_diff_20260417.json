@@ -1,0 +1,19 @@
+{
+  "trade_date": "2026-04-17",
+  "baseline_run_id": "intraday_20260417_20260418074912",
+  "current_run_id": "intraday_20260417_20260418074912",
+  "baseline_fingerprint": "d752a9b51ecd35f3",
+  "current_fingerprint": "d752a9b51ecd35f3",
+  "manual_event_count": 0,
+  "manual_override_count": 0,
+  "operator_action_count": 9,
+  "state_changes": [],
+  "new_alerts": [],
+  "closed_alerts": [],
+  "summary": {
+    "state_change_count": 0,
+    "new_alert_count": 0,
+    "closed_alert_count": 0,
+    "changed": true
+  }
+}

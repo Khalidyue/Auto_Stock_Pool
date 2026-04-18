@@ -1,4 +1,4 @@
-from auto_stock_pool.domain.models import (
+from .models import (
     AnnouncementEvent,
     CandidateRecord,
     CapitalSnapshot,

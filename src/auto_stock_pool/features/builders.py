@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from auto_stock_pool.config.schema import StrategyConfig
-from auto_stock_pool.domain.models import CapitalSnapshot, MarketSnapshot, TechnicalSnapshot
+from ..config.schema import StrategyConfig
+from ..domain.models import CapitalSnapshot, MarketSnapshot, TechnicalSnapshot
 
 
 def merge_capital_and_northbound(

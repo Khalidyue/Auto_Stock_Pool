@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from auto_stock_pool.config.schema import StrategyConfig
+from ..config.schema import StrategyConfig
 
 
 CRITICAL_VERIFICATION_FIELDS = [

@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% import "_helpers.html" as ui %}
+
+{% block content %}
+  {% set replay_alerts = payload.alerts.get('items', []) if payload.alerts is mapping else payload.alerts %}
+  {% set replay_recommendations = payload.recommendations.get('items', []) if payload.recommendations is mapping else payload.recommendations %}
+
+  <section class="summary-grid">
+    <article class="summary-card">
+      <p class="kicker">Variant</p>
+      <p class="metric">{{ payload.variant }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Events</p>
+      <p class="metric">{{ payload.summary.event_count }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Frames</p>
+      <p class="metric">{{ payload.summary.frame_count }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Alerts / Recommendations</p>
+      <p class="metric">{{ payload.summary.alert_count }} / {{ payload.summary.recommendation_count }}</p>
+    </article>
+  </section>
+
+  <section class="split-grid">
+    <article class="content-card">
+      <div>
+        <h2>Replay Controls</h2>
+        <p class="muted">View baseline or manual re-evaluated replay output, then optionally trigger a new replay-session run.</p>
+      </div>
+      <form class="job-form" method="get" action="{{ url_for('replay_page') }}">
+        {{ ui.context_hidden(shell) }}
+        <input type="hidden" name="event_source" value="{{ shell.context.event_source }}">
+        <label>
+          <span>Replay Variant</span>
+          <select name="variant">
+            <option value="baseline" {% if payload.variant == "baseline" %}selected{% endif %}>baseline</option>
+            <option value="manual_re_evaluated" {% if payload.variant == "manual_re_evaluated" %}selected{% endif %}>manual_re_evaluated</option>
+          </select>
+        </label>
+        <button type="submit" class="secondary">Switch Variant</button>
+      </form>
+      <form class="job-form" data-api-post="{{ url_for('job_api', job_name='replay-session') }}">
+        {{ ui.context_hidden(shell) }}
+        <label>
+          <span>Event Source</span>
+          <select name="event_source">
+            <option value="replay" selected>replay</option>
+            <option value="profile">profile</option>
+            <option value="real">real</option>
+          </select>
+        </label>
+        <label>
+          <span>Event Path</span>
+          <input type="text" name="event_path" value="{{ payload.paths.events }}">
+        </label>
+        <button type="submit">Replay Session</button>
+        <div class="form-result js-form-result">Replay view is truncated to the latest 200 rows per artifact family.</div>
+      </form>
+    </article>
+
+    <article class="content-card">
+      <div>
+        <h2>Replay Artifacts</h2>
+        <p class="muted">Primary source of truth for this page.</p>
+      </div>
+      <div class="path-list mono">
+        <code>{{ payload.paths.events }}</code>
+        <code>{{ payload.paths.frames }}</code>
+        <code>{{ payload.paths.attribution }}</code>
+        <code>{{ payload.paths.event_audit }}</code>
+      </div>
+      {% if not payload.available %}
+        <div class="empty-state">
+          <p>No replay artifacts are available for the selected variant.</p>
+          <p class="muted">Generate a baseline replay first, then use re-evaluate to get the manual variant.</p>
+        </div>
+      {% endif %}
+    </article>
+  </section>
+
+  <section class="content-card">
+    <div>
+      <h2>Canonical Events</h2>
+      <p class="muted">Showing up to 200 rows.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Event Time</th>
+            <th>Symbol</th>
+            <th>Type</th>
+            <th>Source</th>
+            <th>Refs</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in payload.events %}
+            <tr>
+              <td class="mono">{{ row.event_time }}</td>
+              <td class="mono">{{ row.symbol }}</td>
+              <td>{{ row.event_type }}</td>
+              <td>{{ row.source }}</td>
+              <td>{{ ui.list_text(row.source_refs) }}</td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="5" class="muted">No canonical events available.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="split-grid">
+    <article class="content-card">
+      <div>
+        <h2>Session Frames</h2>
+        <p class="muted">Showing up to 200 rows.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Event Time</th>
+              <th>Symbol</th>
+              <th>Signal State</th>
+              <th>Total Score</th>
+              <th>Alert</th>
+              <th>Recommendation</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in payload.frames %}
+              <tr>
+                <td class="mono">{{ row.event.get('event_time', row.event_time) if row.event else row.event_time }}</td>
+                <td class="mono">{{ row.symbol or row.event.get('symbol') if row.event else row.symbol }}</td>
+                <td>{{ row.transition.get('to_state') if row.transition else "-" }}</td>
+                <td>{{ row.score_snapshot.get('total_score') if row.score_snapshot else "-" }}</td>
+                <td>{{ row.alert_decision.get('alert_tier') if row.alert_decision else "-" }}</td>
+                <td>{{ row.recommendation.get('recommendation_type') if row.recommendation else "-" }}</td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="6" class="muted">No frames available.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="content-card">
+      <div>
+        <h2>Alert / Recommendation Timeline</h2>
+        <p class="muted">Replay alert and recommendation rows are shown exactly as persisted.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Symbol</th>
+              <th>Alert</th>
+              <th>Recommendation</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for alert in replay_alerts %}
+              <tr>
+                <td class="mono">{{ alert.event_time }}</td>
+                <td class="mono">{{ alert.symbol }}</td>
+                <td>{{ alert.alert_tier or alert.alert_type }}</td>
+                <td>-</td>
+              </tr>
+            {% endfor %}
+            {% for rec in replay_recommendations %}
+              <tr>
+                <td class="mono">{{ rec.event_time }}</td>
+                <td class="mono">{{ rec.symbol }}</td>
+                <td>-</td>
+                <td>{{ rec.recommendation_type }}</td>
+              </tr>
+            {% endfor %}
+            {% if not replay_alerts and not replay_recommendations %}
+              <tr>
+                <td colspan="4" class="muted">No alert or recommendation rows available.</td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <section class="split-grid">
+    <article class="content-card">
+      <div>
+        <h2>Attribution</h2>
+        <p class="muted">Showing up to 200 rows.</p>
+      </div>
+      <pre class="form-result">{{ payload.attribution | tojson(indent=2) }}</pre>
+    </article>
+    <article class="content-card">
+      <div>
+        <h2>Event Audit</h2>
+        <p class="muted">Showing up to 200 rows.</p>
+      </div>
+      <pre class="form-result">{{ payload.event_audit | tojson(indent=2) }}</pre>
+    </article>
+  </section>
+{% endblock %}

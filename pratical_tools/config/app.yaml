@@ -1,0 +1,7 @@
+config_version: v1
+default_data_mode: fixture
+paths:
+  raw_dir: pratical_tools/data/raw
+  processed_dir: pratical_tools/data/processed
+  cache_dir: pratical_tools/data/cache
+  artifacts_dir: pratical_tools/data/artifacts

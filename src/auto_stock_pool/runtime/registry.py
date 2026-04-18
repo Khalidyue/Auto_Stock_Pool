@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import traceback
 from dataclasses import dataclass, field
@@ -64,7 +65,7 @@ class RuntimeRegistry:
             )
             self._write_json(self._run_registry_path(), attempts, use_lock=False)
         self._write_json(
-            self._checkpoint_dir() / f"{_slug(logical_run_key)}.json",
+            self._checkpoint_path(logical_run_key),
             {
                 "ticket_id": ticket.ticket_id,
                 "status": "running",
@@ -100,7 +101,7 @@ class RuntimeRegistry:
                 break
             self._write_json(self._run_registry_path(), attempts, use_lock=False)
         self._write_json(
-            self._checkpoint_dir() / f"{_slug(ticket.logical_run_key)}.json",
+            self._checkpoint_path(ticket.logical_run_key),
             {
                 "ticket_id": ticket.ticket_id,
                 "status": status,
@@ -145,7 +146,7 @@ class RuntimeRegistry:
                 break
             self._write_json(self._run_registry_path(), attempts, use_lock=False)
         self._write_json(
-            self._checkpoint_dir() / f"{_slug(ticket.logical_run_key)}.json",
+            self._checkpoint_path(ticket.logical_run_key),
             {
                 "ticket_id": ticket.ticket_id,
                 "status": "failed",
@@ -176,6 +177,12 @@ class RuntimeRegistry:
         path = self.base_dir / self.config.runtime.rerun.checkpoint_dir
         path.mkdir(parents=True, exist_ok=True)
         return path
+
+    def _checkpoint_path(self, logical_run_key: str) -> Path:
+        slug = _slug(logical_run_key)
+        digest = hashlib.sha256(logical_run_key.encode("utf-8")).hexdigest()[:16]
+        prefix = slug[:48].rstrip("_") or "checkpoint"
+        return self._checkpoint_dir() / f"{prefix}_{digest}.json"
 
     def _error_trace_dir(self) -> Path:
         path = self.base_dir / self.config.runtime.rerun.error_trace_dir

@@ -26,6 +26,22 @@ class ProviderCacheConfig:
     enabled: bool = True
     ttl_seconds: int = 900
     key_fields: list[str] = field(default_factory=list)
+    allow_stale_on_error: bool = True
+
+
+@dataclass(slots=True)
+class ProviderFetchMetadata:
+    request_attempts: int = 0
+    used_cache: bool = False
+    cache_status: str = "disabled"
+    timed_out: bool = False
+    stale: bool = False
+
+
+@dataclass(slots=True)
+class ProviderFetchResult:
+    rows: list[dict[str, Any]]
+    metadata: ProviderFetchMetadata = field(default_factory=ProviderFetchMetadata)
 
 
 @dataclass(slots=True)

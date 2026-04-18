@@ -11,6 +11,7 @@ paths:
   candidates_dir: runtime/candidates
   backtests_dir: runtime/backtests
   dry_run_dir: runtime/dry_run
+  reviews_dir: runtime/reviews
   logs_dir: runtime/logs
   manifests_dir: runtime/manifests
 

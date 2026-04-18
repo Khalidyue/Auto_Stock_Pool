@@ -2,8 +2,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from auto_stock_pool.config.schema import AppConfig
-from auto_stock_pool.providers.factory import ProviderChain
+from ..config.schema import AppConfig
+from ..providers.factory import ProviderChain
+from ..providers.health import ProviderHealthState, ProviderReadResult
 
 
 class LocalSourceReader:
@@ -11,12 +12,20 @@ class LocalSourceReader:
         self.config = config
         self.capability = capability
         self.chain = ProviderChain(config, capability)
+        self.last_read_result = ProviderReadResult(
+            capability=capability,
+            state=ProviderHealthState.UNAVAILABLE,
+        )
 
     def read(self, query: dict[str, Any] | None = None) -> list[dict[str, Any]]:
-        return self.chain.read(query or {})
+        self.last_read_result = self.chain.read_result(query or {})
+        return self.last_read_result.rows
 
     def _primary_kind(self) -> str:
         return self.config.sources[self.capability].primary.kind
+
+    def health_snapshot(self) -> dict[str, Any]:
+        return self.last_read_result.to_dict()
 
 
 class LocalTradingCalendarProvider(LocalSourceReader):

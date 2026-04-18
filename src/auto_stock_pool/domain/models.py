@@ -4,7 +4,7 @@ from dataclasses import asdict, dataclass, field, is_dataclass
 from enum import Enum
 from typing import Any
 
-from auto_stock_pool.domain.enums import CandidateState, GateStatus, GateType, RunStatus
+from .enums import CandidateState, GateStatus, GateType, RunStatus
 
 
 def serialize_value(value: Any) -> Any:

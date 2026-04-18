@@ -69,3 +69,12 @@ verification_import:
     kind: disabled
   manual_import:
     kind: disabled
+
+intraday_events:
+  primary:
+    kind: local_file
+    path: tests/fixtures/intraday/session_events_{trade_date}.jsonl
+  secondary:
+    kind: disabled
+  manual_import:
+    kind: disabled

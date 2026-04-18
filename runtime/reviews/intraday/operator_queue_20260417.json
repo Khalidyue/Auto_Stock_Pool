@@ -1,0 +1,59 @@
+{
+  "trade_date": "2026-04-17",
+  "run_id": "intraday_20260417_20260418074912",
+  "status": "SUCCEEDED",
+  "summary": {
+    "queue_size": 2,
+    "queue_hash": "4d23b3b095d99456",
+    "manual_event_count": 0,
+    "manual_override_count": 0,
+    "unresolved_override_count": 0
+  },
+  "items": [
+    {
+      "symbol": "SZSE.001309",
+      "queue_state": "SUPPRESSED",
+      "provider_state": "healthy",
+      "latest_signal_state": "WATCH",
+      "latest_alert_status": "SUPPRESSED_BY_SYSTEM",
+      "reason_codes": [
+        "ALERT_DEDUPE_SUPPRESSED",
+        "STATE_STABLE",
+        "TURNOVER_OK_ACTIVE",
+        "VOL_SURGE_ACTIVE",
+        "VWAP_HOLD_ACTIVE",
+        "WATCH_THRESHOLD_MET"
+      ],
+      "missing_fields": [],
+      "required_action": "Confirm suppressed alert and record acknowledge/suppress/escalate action.",
+      "manual_event_import_path": "F:/Khalid/NEWCODE/Quant/Auto_choosing_A/Auto_Stock_Pool/runtime/manual/intraday_events_20260417.jsonl",
+      "manual_override_path": "F:/Khalid/NEWCODE/Quant/Auto_choosing_A/Auto_Stock_Pool/runtime/manual/intraday_overrides_20260417.jsonl",
+      "operator_actions_path": "F:/Khalid/NEWCODE/Quant/Auto_choosing_A/Auto_Stock_Pool/runtime/reviews/intraday/operator_actions_20260417.jsonl",
+      "re_evaluate_command": "python run.py re-evaluate-intraday --base-dir F:\\Khalid\\NEWCODE\\Quant\\Auto_choosing_A\\Auto_Stock_Pool --profile dev --trade-date 2026-04-17 --verification-session-date 2026-04-20",
+      "record_action_command": "python run.py record-intraday-action --base-dir F:\\Khalid\\NEWCODE\\Quant\\Auto_choosing_A\\Auto_Stock_Pool --profile dev --trade-date 2026-04-17 --verification-session-date 2026-04-20 --operator-id <operator> --action-type acknowledge_alert --symbol <symbol> --event-time <event_time> --alert-tier <tier> --reason-code <reason> --source-ref <ref>"
+    },
+    {
+      "symbol": "SZSE.002463",
+      "queue_state": "OPERATOR_TRACKED",
+      "provider_state": "healthy",
+      "latest_signal_state": "DEFENSE",
+      "latest_alert_status": "ESCALATED",
+      "reason_codes": [
+        "DEFENSE_PULLBACK_TRIGGERED",
+        "DEFENSE_STATE_ACTIVE",
+        "MANUAL_DEFENSE_ESCALATION",
+        "PULLBACK_PRESSURE",
+        "SECOND_OPEN_FAIL_ACTIVE",
+        "TURNOVER_OK_ACTIVE",
+        "VOL_SURGE_ACTIVE"
+      ],
+      "missing_fields": [],
+      "required_action": "Re-evaluate intraday session after operator review.",
+      "manual_event_import_path": "F:/Khalid/NEWCODE/Quant/Auto_choosing_A/Auto_Stock_Pool/runtime/manual/intraday_events_20260417.jsonl",
+      "manual_override_path": "F:/Khalid/NEWCODE/Quant/Auto_choosing_A/Auto_Stock_Pool/runtime/manual/intraday_overrides_20260417.jsonl",
+      "operator_actions_path": "F:/Khalid/NEWCODE/Quant/Auto_choosing_A/Auto_Stock_Pool/runtime/reviews/intraday/operator_actions_20260417.jsonl",
+      "re_evaluate_command": "python run.py re-evaluate-intraday --base-dir F:\\Khalid\\NEWCODE\\Quant\\Auto_choosing_A\\Auto_Stock_Pool --profile dev --trade-date 2026-04-17 --verification-session-date 2026-04-20",
+      "record_action_command": "python run.py record-intraday-action --base-dir F:\\Khalid\\NEWCODE\\Quant\\Auto_choosing_A\\Auto_Stock_Pool --profile dev --trade-date 2026-04-17 --verification-session-date 2026-04-20 --operator-id <operator> --action-type acknowledge_alert --symbol <symbol> --event-time <event_time> --alert-tier <tier> --reason-code <reason> --source-ref <ref>"
+    }
+  ]
+}

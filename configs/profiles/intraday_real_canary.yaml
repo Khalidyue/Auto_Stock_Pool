@@ -1,0 +1,16 @@
+profile_name: intraday_real_canary
+
+intraday:
+  session:
+    event_source_mode: real
+
+sources:
+  intraday_events:
+    primary:
+      kind: provider_ref
+      path: eastmoney_intraday_minute_http
+    secondary:
+      kind: disabled
+    manual_import:
+      kind: provider_ref
+      path: manual_intraday_events_import

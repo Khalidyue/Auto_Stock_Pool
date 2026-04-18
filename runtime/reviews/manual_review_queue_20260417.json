@@ -1,0 +1,241 @@
+{
+  "trade_date": "2026-04-17",
+  "verification_session_date": "2026-04-20",
+  "run_id": "20260417_20260418074911",
+  "status": "DEGRADED",
+  "announcement_gate": {
+    "block_all": false,
+    "block_all_reason_codes": [],
+    "blocked_symbol_reasons": {},
+    "source_row_count": 4,
+    "trusted_row_count": 4
+  },
+  "provider_health": {
+    "calendar": {
+      "capability": "calendar",
+      "state": "healthy",
+      "selected_source_type": "primary",
+      "selected_provider_name": "local_file:calendar.csv",
+      "fallback_used": false,
+      "manual_review_required": false,
+      "fail_closed": false,
+      "decision": "trust",
+      "next_action": "accept_data",
+      "reason_codes": [],
+      "row_count": 3,
+      "attempts": [
+        {
+          "source_type": "primary",
+          "source_kind": "local_file",
+          "provider_name": "local_file:calendar.csv",
+          "state": "healthy",
+          "row_count": 3,
+          "reason_codes": [],
+          "details": {}
+        }
+      ]
+    },
+    "universe": {
+      "capability": "universe",
+      "state": "healthy",
+      "selected_source_type": "primary",
+      "selected_provider_name": "local_file:universe.csv",
+      "fallback_used": false,
+      "manual_review_required": false,
+      "fail_closed": false,
+      "decision": "trust",
+      "next_action": "accept_data",
+      "reason_codes": [],
+      "row_count": 5,
+      "attempts": [
+        {
+          "source_type": "primary",
+          "source_kind": "local_file",
+          "provider_name": "local_file:universe.csv",
+          "state": "healthy",
+          "row_count": 5,
+          "reason_codes": [],
+          "details": {}
+        }
+      ]
+    },
+    "announcements": {
+      "capability": "announcements",
+      "state": "healthy",
+      "selected_source_type": "primary",
+      "selected_provider_name": "local_file:announcements.json",
+      "fallback_used": false,
+      "manual_review_required": false,
+      "fail_closed": false,
+      "decision": "trust",
+      "next_action": "accept_data",
+      "reason_codes": [],
+      "row_count": 4,
+      "attempts": [
+        {
+          "source_type": "primary",
+          "source_kind": "local_file",
+          "provider_name": "local_file:announcements.json",
+          "state": "healthy",
+          "row_count": 4,
+          "reason_codes": [],
+          "details": {}
+        }
+      ]
+    },
+    "fundamentals": {
+      "capability": "fundamentals",
+      "state": "healthy",
+      "selected_source_type": "primary",
+      "selected_provider_name": "local_file:fundamentals.json",
+      "fallback_used": false,
+      "manual_review_required": false,
+      "fail_closed": false,
+      "decision": "trust",
+      "next_action": "accept_data",
+      "reason_codes": [],
+      "row_count": 4,
+      "attempts": [
+        {
+          "source_type": "primary",
+          "source_kind": "local_file",
+          "provider_name": "local_file:fundamentals.json",
+          "state": "healthy",
+          "row_count": 4,
+          "reason_codes": [],
+          "details": {}
+        }
+      ]
+    },
+    "market_bars": {
+      "capability": "market_bars",
+      "state": "healthy",
+      "selected_source_type": "primary",
+      "selected_provider_name": "local_file:market.csv",
+      "fallback_used": false,
+      "manual_review_required": false,
+      "fail_closed": false,
+      "decision": "trust",
+      "next_action": "accept_data",
+      "reason_codes": [],
+      "row_count": 84,
+      "attempts": [
+        {
+          "source_type": "primary",
+          "source_kind": "local_file",
+          "provider_name": "local_file:market.csv",
+          "state": "healthy",
+          "row_count": 84,
+          "reason_codes": [],
+          "details": {}
+        }
+      ]
+    },
+    "capital_flow": {
+      "capability": "capital_flow",
+      "state": "healthy",
+      "selected_source_type": "primary",
+      "selected_provider_name": "local_file:capital_flow.csv",
+      "fallback_used": false,
+      "manual_review_required": false,
+      "fail_closed": false,
+      "decision": "trust",
+      "next_action": "accept_data",
+      "reason_codes": [],
+      "row_count": 4,
+      "attempts": [
+        {
+          "source_type": "primary",
+          "source_kind": "local_file",
+          "provider_name": "local_file:capital_flow.csv",
+          "state": "healthy",
+          "row_count": 4,
+          "reason_codes": [],
+          "details": {}
+        }
+      ]
+    },
+    "northbound": {
+      "capability": "northbound",
+      "state": "healthy",
+      "selected_source_type": "primary",
+      "selected_provider_name": "local_file:northbound.csv",
+      "fallback_used": false,
+      "manual_review_required": false,
+      "fail_closed": false,
+      "decision": "trust",
+      "next_action": "accept_data",
+      "reason_codes": [],
+      "row_count": 4,
+      "attempts": [
+        {
+          "source_type": "primary",
+          "source_kind": "local_file",
+          "provider_name": "local_file:northbound.csv",
+          "state": "healthy",
+          "row_count": 4,
+          "reason_codes": [],
+          "details": {}
+        }
+      ]
+    },
+    "verification_import": {
+      "capability": "verification_import",
+      "state": "healthy",
+      "selected_source_type": "primary",
+      "selected_provider_name": "local_file:verification.csv",
+      "fallback_used": false,
+      "manual_review_required": false,
+      "fail_closed": false,
+      "decision": "trust",
+      "next_action": "accept_data",
+      "reason_codes": [],
+      "row_count": 2,
+      "attempts": [
+        {
+          "source_type": "primary",
+          "source_kind": "local_file",
+          "provider_name": "local_file:verification.csv",
+          "state": "healthy",
+          "row_count": 2,
+          "reason_codes": [],
+          "details": {}
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "symbol": "SZSE.001309",
+      "candidate_state": "PENDING_SECONDARY",
+      "reason_codes": [
+        "VERIFICATION_RECORD_MISSING"
+      ],
+      "missing_fields": [
+        "verification_import"
+      ],
+      "required_action": "Fill verification import fields and run re-verify.",
+      "reverify_command": "python run.py re-verify --base-dir F:\\Khalid\\NEWCODE\\Quant\\Auto_choosing_A\\Auto_Stock_Pool --profile dev --trade-date 2026-04-17 --verification-session-date 2026-04-20"
+    }
+  ],
+  "resolved_states": {
+    "SZSE.002463": "APPROVED",
+    "SZSE.300037": "REJECTED"
+  },
+  "summary": {
+    "manual_review": 0,
+    "pending_secondary": 1,
+    "blocked_by_announcement": 0,
+    "unresolved_total": 1,
+    "queue_hash": "0703d4b5a93b98c9",
+    "idempotent_replay": true,
+    "transition_counts": {
+      "resolved_approved": 0,
+      "resolved_rejected": 0,
+      "still_pending": 1,
+      "newly_unresolved": 0,
+      "other": 0
+    }
+  },
+  "reverify_command": "python run.py re-verify --base-dir F:\\Khalid\\NEWCODE\\Quant\\Auto_choosing_A\\Auto_Stock_Pool --profile dev --trade-date 2026-04-17 --verification-session-date 2026-04-20"
+}

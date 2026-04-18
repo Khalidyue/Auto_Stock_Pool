@@ -1,0 +1,43 @@
+{
+  "config_hash": "d92b25f6a253",
+  "config_version": "v1",
+  "generated_at": "2026-04-18T09:17:14.533795+00:00",
+  "data_mode": "fixture",
+  "payload": [
+    {
+      "symbol": "002463.SZ",
+      "name": "沪电股份",
+      "sector": "ai_chain",
+      "sector_type": "industry",
+      "performance_score": 74.5,
+      "technical_score": 100.0,
+      "capital_score": 76.0,
+      "total_score": 81.25,
+      "rank": 1,
+      "passed_filters": [
+        "BASE_VALIDATION",
+        "PERFORMANCE",
+        "TECHNICAL",
+        "CAPITAL"
+      ],
+      "reject_reasons": [],
+      "selected_reasons": [
+        "net_profit_yoy=65.00",
+        "revenue_yoy=0.90",
+        "revenue_growth_bonus",
+        "close_above_ma5",
+        "bull_stack",
+        "breakout_confirmed",
+        "breakout_with_volume",
+        "volume_ratio=2.10",
+        "turnover_rate=5.20",
+        "pct_chg=3.40",
+        "consecutive_large_gain_days=0",
+        "volume_ratio=2.10",
+        "turnover_rate=5.20",
+        "main_inflow_bonus",
+        "northbound_bonus"
+      ]
+    }
+  ]
+}

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from auto_stock_pool.backtest.metrics import summarize_backtest
-from auto_stock_pool.backtest.replay import next_trade_date
+from .metrics import summarize_backtest
+from .replay import next_trade_date
 
 
 @dataclass(slots=True)

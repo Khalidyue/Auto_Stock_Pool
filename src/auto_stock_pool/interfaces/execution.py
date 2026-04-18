@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from auto_stock_pool.domain.models import PaperOrderIntent
+from ..domain.models import PaperOrderIntent
 
 
 class ExecutionIntentPort(Protocol):

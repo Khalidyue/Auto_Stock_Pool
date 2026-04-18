@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from auto_stock_pool.domain.models import PaperOrderIntent
+from ..domain.models import PaperOrderIntent
 
 
 class MockBrokerAdapter:

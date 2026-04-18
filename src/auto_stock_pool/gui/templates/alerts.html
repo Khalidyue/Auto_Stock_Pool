@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% import "_helpers.html" as ui %}
+
+{% block content %}
+  <section class="summary-grid">
+    {% for key, value in payload.decision_summary.items() %}
+      {% if key not in ["trade_date", "run_id"] %}
+        <article class="summary-card">
+          <p class="kicker">{{ key }}</p>
+          <p class="metric">{{ value }}</p>
+        </article>
+      {% endif %}
+    {% else %}
+      <article class="summary-card">
+        <p class="kicker">Decision Summary</p>
+        <p class="metric">0</p>
+      </article>
+    {% endfor %}
+  </section>
+
+  {% if not payload.available %}
+    <section class="content-card">
+      <div class="empty-state">
+        <p>No alert artifacts are available for the current context.</p>
+        <p class="muted">Run <code>run-intraday-session</code> or <code>replay-session</code> first.</p>
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="content-card">
+    <div>
+      <h2>Emitted Alerts</h2>
+      <p class="muted">Watch / trigger / defense alerts that survived current policy and suppression logic.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Symbol</th>
+            <th>Tier</th>
+            <th>Signal</th>
+            <th>Score</th>
+            <th>Message</th>
+            <th>Reasons</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in payload.alerts.get('items', []) %}
+            <tr>
+              <td class="mono">{{ item.event_time }}</td>
+              <td class="mono">{{ item.symbol }}</td>
+              <td>{{ item.alert_tier }}</td>
+              <td>{{ item.signal_state }}</td>
+              <td>{{ item.score_total }}</td>
+              <td>{{ item.message }}</td>
+              <td>{{ ui.list_text(item.reason_codes) }}</td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="7" class="muted">No emitted alerts available.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="split-grid">
+    <article class="content-card">
+      <div>
+        <h2>Suppressed Alerts</h2>
+        <p class="muted">Suppression is preserved as a first-class output. Use this to explain why a symbol did not page the operator.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Symbol</th>
+              <th>Tier</th>
+              <th>Suppression</th>
+              <th>Reasons</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in payload.suppressed_alerts.get('items', []) %}
+              <tr>
+                <td class="mono">{{ item.event_time }}</td>
+                <td class="mono">{{ item.symbol }}</td>
+                <td>{{ item.alert_tier }}</td>
+                <td>{{ item.suppression_decision.get('final_state', item.suppression_decision) if item.suppression_decision else "-" }}</td>
+                <td>{{ ui.list_text(item.reason_codes) }}</td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="5" class="muted">No suppressed alerts available.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="content-card">
+      <div>
+        <h2>Recommendation Cards</h2>
+        <p class="muted">Recommendations are paper-only and reuse the same evidence chain as alerts.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Symbol</th>
+              <th>Recommendation</th>
+              <th>Confidence</th>
+              <th>Urgency</th>
+              <th>Explanation</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in payload.recommendations.get('items', []) %}
+              <tr>
+                <td class="mono">{{ item.event_time }}</td>
+                <td class="mono">{{ item.symbol }}</td>
+                <td>{{ item.recommendation_type }}</td>
+                <td>{{ item.confidence }}</td>
+                <td>{{ item.urgency }}</td>
+                <td>{{ item.operator_explanation or item.disclaimer }}</td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="6" class="muted">No recommendations available.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+{% endblock %}

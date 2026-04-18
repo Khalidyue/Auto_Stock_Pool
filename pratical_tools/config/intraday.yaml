@@ -1,0 +1,8 @@
+default_poll_interval_seconds: 60
+ui_refresh_seconds: 5
+local_breakout_lookback: 5
+price_vs_vwap_watch_pct: 0.1
+price_vs_vwap_trigger_pct: 0.8
+board_open_retrace_pct: 2.0
+board_reseal_tolerance_pct: 0.4
+stale_after_seconds: 180

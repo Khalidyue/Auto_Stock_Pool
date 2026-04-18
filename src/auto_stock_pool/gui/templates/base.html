@@ -1,0 +1,95 @@
+{% import "_helpers.html" as ui %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Operator Console</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  </head>
+  {% set query = "base_dir=" ~ (shell.context.base_dir|urlencode) ~ "&profile=" ~ (shell.context.profile|urlencode) ~ "&trade_date=" ~ (shell.context.trade_date|urlencode) ~ "&verification_session_date=" ~ (shell.context.verification_session_date|urlencode) ~ "&event_source=" ~ (shell.context.event_source|urlencode) %}
+  <body
+    data-auto-refresh-api="{{ auto_refresh_api }}"
+    data-refresh-token="{{ payload.refresh_token|default('') }}"
+    data-monitor-status-url="{{ url_for('api_monitor_status') }}"
+  >
+    <div class="app-shell">
+      <header class="topbar panel">
+        <div class="topbar-row">
+          <div>
+            <p class="eyebrow">Auto Stock Pool</p>
+            <h1>Local Operator Console</h1>
+            <p class="muted">Paper-only dashboard for intraday monitoring, replay, and audited operator intervention.</p>
+          </div>
+          <div class="badge-row">
+            {{ ui.badge("PAPER ONLY", "danger") }}
+            {{ ui.badge(shell.context.profile, "primary") }}
+            {{ ui.badge("source=" ~ shell.context.event_source, "neutral") }}
+            {% if shell.context.profile == "intraday_real_canary" %}
+              {{ ui.badge("CANARY", "warning") }}
+            {% endif %}
+            {% if monitor.active %}
+              {{ ui.badge("monitor " ~ monitor.status, "success" if monitor.status == "running" else "warning") }}
+            {% endif %}
+          </div>
+        </div>
+
+        <form class="context-form" method="get" action="{{ current_path }}">
+          <label>
+            <span>Base Dir</span>
+            <input type="text" name="base_dir" value="{{ shell.context.base_dir }}">
+          </label>
+          <label>
+            <span>Profile</span>
+            <select name="profile">
+              {% for profile_name in shell.profiles %}
+                <option value="{{ profile_name }}" {% if profile_name == shell.context.profile %}selected{% endif %}>{{ profile_name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label>
+            <span>Trade Date</span>
+            <input type="date" name="trade_date" value="{{ shell.context.trade_date }}">
+          </label>
+          <label>
+            <span>Verification Date</span>
+            <input type="date" name="verification_session_date" value="{{ shell.context.verification_session_date }}">
+          </label>
+          <label>
+            <span>Event Source</span>
+            <select name="event_source">
+              {% for source_name in shell.event_sources %}
+                <option value="{{ source_name }}" {% if source_name == shell.context.event_source %}selected{% endif %}>{{ source_name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <button type="submit">Apply Context</button>
+        </form>
+
+        <nav class="nav-tabs">
+          <a class="{% if shell.current_page == 'premarket' %}is-active{% endif %}" href="{{ url_for('premarket_page') }}?{{ query }}">Premarket</a>
+          <a class="{% if shell.current_page == 'intraday' %}is-active{% endif %}" href="{{ url_for('intraday_page') }}?{{ query }}">Intraday Overview</a>
+          <a class="{% if shell.current_page == 'alerts' %}is-active{% endif %}" href="{{ url_for('alerts_page') }}?{{ query }}">Alerts &amp; Recommendations</a>
+          <a class="{% if shell.current_page == 'operator' %}is-active{% endif %}" href="{{ url_for('operator_page') }}?{{ query }}">Operator</a>
+          <a class="{% if shell.current_page == 'replay' %}is-active{% endif %}" href="{{ url_for('replay_page') }}?{{ query }}">Replay</a>
+          <a class="{% if shell.current_page == 'runs' %}is-active{% endif %}" href="{{ url_for('runs_page') }}?{{ query }}">Runs &amp; Monitor</a>
+        </nav>
+
+        <div class="meta-strip">
+          <span>Run Registry: <code>{{ shell.paths.run_registry }}</code></span>
+          <span>Checkpoints: <code>{{ shell.paths.checkpoints }}</code></span>
+          {% if runner.current %}
+            <span>Active Job: <strong>{{ runner.current.job_name }}</strong> / {{ runner.current.status }}</span>
+          {% else %}
+            <span>Active Job: idle</span>
+          {% endif %}
+        </div>
+      </header>
+
+      <main class="page-content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+  </body>
+</html>

@@ -14,6 +14,12 @@ class ConfigLoaderTest(unittest.TestCase):
         self.assertFalse(config.execution.enable_live_trading)
         self.assertTrue(config.config_hash)
         self.assertEqual(config.strategy.performance.min_net_profit_yoy_lower, 0.50)
+        self.assertTrue(config.premarket.include_approved)
+        self.assertEqual(config.intraday.session.event_source_kind, "local_file")
+        self.assertGreater(config.intraday.state_machine.watch_score_min, 0)
+        self.assertIn("watch_alert", config.intraday.alerts.cooldown_minutes_by_type)
+        self.assertGreater(config.intraday.recommendations.high_confidence_score, 0)
+        self.assertTrue(config.intraday.operator.actions_path_template.endswith(".jsonl"))
 
 
 if __name__ == "__main__":

@@ -11,6 +11,7 @@ from typing import Iterator
 @contextmanager
 def file_lock(path: Path, *, timeout_seconds: float = 5.0, retry_interval: float = 0.1) -> Iterator[None]:
     lock_path = path.with_suffix(path.suffix + ".lock")
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
     deadline = time.time() + timeout_seconds
     while True:
         try:

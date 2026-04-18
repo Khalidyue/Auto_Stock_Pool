@@ -13,6 +13,7 @@ from typing import Iterator
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 FIXTURE_SOURCE = ROOT / "tests" / "fixtures" / "source"
+FIXTURE_INTRADAY = ROOT / "tests" / "fixtures" / "intraday"
 RUNTIME_SUBDIRS = [
     "runtime/raw",
     "runtime/normalized",
@@ -21,6 +22,7 @@ RUNTIME_SUBDIRS = [
     "runtime/candidates",
     "runtime/backtests",
     "runtime/dry_run",
+    "runtime/reviews",
     "runtime/logs",
     "runtime/manifests",
 ]
@@ -37,6 +39,8 @@ def temporary_workspace() -> Iterator[Path]:
     try:
         shutil.copytree(ROOT / "configs", workspace / "configs")
         shutil.copytree(FIXTURE_SOURCE, workspace / "tests" / "fixtures" / "source")
+        if FIXTURE_INTRADAY.exists():
+            shutil.copytree(FIXTURE_INTRADAY, workspace / "tests" / "fixtures" / "intraday")
         for relative_path in RUNTIME_SUBDIRS:
             (workspace / relative_path).mkdir(parents=True, exist_ok=True)
         yield workspace
@@ -51,6 +55,23 @@ def read_json(path: Path) -> object:
 def write_json(path: Path, payload: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def read_jsonl(path: Path) -> list[object]:
+    rows: list[object] = []
+    with path.open("r", encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if not line:
+                continue
+            rows.append(json.loads(line))
+    return rows
+
+
+def write_jsonl(path: Path, rows: list[object]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = "\n".join(json.dumps(row, ensure_ascii=False) for row in rows)
+    path.write_text(payload + ("\n" if payload else ""), encoding="utf-8")
 
 
 def read_csv_rows(path: Path) -> list[dict[str, str]]:

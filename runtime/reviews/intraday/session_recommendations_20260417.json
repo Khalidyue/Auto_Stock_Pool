@@ -1,0 +1,973 @@
+{
+  "trade_date": "2026-04-17",
+  "run_id": "intraday_20260417_20260418074912",
+  "status": "SUCCEEDED",
+  "summary": {
+    "recommendation_count": 4
+  },
+  "items": [
+    {
+      "recommendation_key": "SZSE.002463|2026-04-17T09:31:00+08:00|continue_watch",
+      "recommendation_type": "continue_watch",
+      "symbol": "SZSE.002463",
+      "event_id": "evt-002463-0931",
+      "event_time": "2026-04-17T09:31:00+08:00",
+      "signal_state": "WATCH",
+      "prerequisites": [
+        "state=WATCH",
+        "score>=55.00"
+      ],
+      "invalidation_conditions": [
+        "state=DEFENSE",
+        "state=INVALIDATED",
+        "source_health_conflict"
+      ],
+      "confidence": 0.6217,
+      "urgency": "low",
+      "reason_codes": [
+        "FIRST_OPEN_RESEAL_ACTIVE",
+        "TURNOVER_OK_ACTIVE",
+        "VOL_SURGE_ACTIVE",
+        "VWAP_HOLD_ACTIVE",
+        "WATCH_THRESHOLD_MET"
+      ],
+      "source_refs": [
+        "20260417_20260418074912",
+        "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:31:00+08:00"
+      ],
+      "score_snapshot": {
+        "symbol": "SZSE.002463",
+        "event_time": "2026-04-17T09:31:00+08:00",
+        "total_score": 62.1728,
+        "previous_total_score": null,
+        "score_delta": 62.1728,
+        "static_component_breakdown": {
+          "performance": 9.3373,
+          "capital": 14.0551,
+          "technical": 14.0551
+        },
+        "dynamic_component_breakdown": {
+          "VWAP_HOLD": 7.1959,
+          "LOCAL_BREAK_CONFIRM": 0.0,
+          "VOL_SURGE": 3.5294,
+          "TURNOVER_OK": 8.0,
+          "FIRST_OPEN_RESEAL": 6.0
+        },
+        "penalty_breakdown": {
+          "SECOND_OPEN_FAIL": 0.0,
+          "PULLBACK_PRESSURE": 0.0,
+          "DEFENSE_STATE": 0.0,
+          "INVALIDATED_STATE": 0.0,
+          "STALE_INPUT": 0.0
+        },
+        "component_scores": {
+          "static_total": 37.4475,
+          "dynamic_total": 24.7253,
+          "penalty_total": 0.0,
+          "static:performance": 9.3373,
+          "static:capital": 14.0551,
+          "static:technical": 14.0551,
+          "dynamic:VWAP_HOLD": 7.1959,
+          "dynamic:LOCAL_BREAK_CONFIRM": 0.0,
+          "dynamic:VOL_SURGE": 3.5294,
+          "dynamic:TURNOVER_OK": 8.0,
+          "dynamic:FIRST_OPEN_RESEAL": 6.0,
+          "penalty:SECOND_OPEN_FAIL": 0.0,
+          "penalty:PULLBACK_PRESSURE": 0.0,
+          "penalty:DEFENSE_STATE": 0.0,
+          "penalty:INVALIDATED_STATE": 0.0,
+          "penalty:STALE_INPUT": 0.0
+        },
+        "threshold_snapshot": {
+          "watch": 55.0,
+          "armed": 68.0,
+          "trigger": 80.0,
+          "invalidate": 35.0,
+          "vwap_hold_min_pct": -0.2,
+          "local_break_min_pct": 0.3,
+          "vol_surge_min": 1.8,
+          "turnover_ok_min": 0.8,
+          "turnover_ok_max": 2.8
+        },
+        "reason_codes": [
+          "FIRST_OPEN_RESEAL_ACTIVE",
+          "TURNOVER_OK_ACTIVE",
+          "VOL_SURGE_ACTIVE",
+          "VWAP_HOLD_ACTIVE"
+        ],
+        "delta_explanation": [
+          "INITIAL_SCORE 62.17 from first intraday event"
+        ],
+        "source_refs": [
+          "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:31:00+08:00"
+        ]
+      },
+      "operator_explanation": "Watch setup is valid. Continue monitoring confirmation quality and liquidity support.",
+      "should_publish": true,
+      "suppression_decision": {
+        "suppressed": false,
+        "reason_codes": [],
+        "explanation": "Recommendation is publishable."
+      },
+      "disclaimer": "paper-only / semi-auto suggestion only",
+      "evidence": {
+        "trade_date": "2026-04-17",
+        "event_id": "evt-002463-0931",
+        "event_time": "2026-04-17T09:31:00+08:00",
+        "symbol": "SZSE.002463",
+        "reason_codes": [
+          "FIRST_OPEN_RESEAL_ACTIVE",
+          "TURNOVER_OK_ACTIVE",
+          "VOL_SURGE_ACTIVE",
+          "VWAP_HOLD_ACTIVE",
+          "WATCH_THRESHOLD_MET"
+        ],
+        "source_refs": [
+          "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:31:00+08:00"
+        ],
+        "score_snapshot": {
+          "symbol": "SZSE.002463",
+          "event_time": "2026-04-17T09:31:00+08:00",
+          "total_score": 62.1728,
+          "previous_total_score": null,
+          "score_delta": 62.1728,
+          "static_component_breakdown": {
+            "performance": 9.3373,
+            "capital": 14.0551,
+            "technical": 14.0551
+          },
+          "dynamic_component_breakdown": {
+            "VWAP_HOLD": 7.1959,
+            "LOCAL_BREAK_CONFIRM": 0.0,
+            "VOL_SURGE": 3.5294,
+            "TURNOVER_OK": 8.0,
+            "FIRST_OPEN_RESEAL": 6.0
+          },
+          "penalty_breakdown": {
+            "SECOND_OPEN_FAIL": 0.0,
+            "PULLBACK_PRESSURE": 0.0,
+            "DEFENSE_STATE": 0.0,
+            "INVALIDATED_STATE": 0.0,
+            "STALE_INPUT": 0.0
+          },
+          "component_scores": {
+            "static_total": 37.4475,
+            "dynamic_total": 24.7253,
+            "penalty_total": 0.0,
+            "static:performance": 9.3373,
+            "static:capital": 14.0551,
+            "static:technical": 14.0551,
+            "dynamic:VWAP_HOLD": 7.1959,
+            "dynamic:LOCAL_BREAK_CONFIRM": 0.0,
+            "dynamic:VOL_SURGE": 3.5294,
+            "dynamic:TURNOVER_OK": 8.0,
+            "dynamic:FIRST_OPEN_RESEAL": 6.0,
+            "penalty:SECOND_OPEN_FAIL": 0.0,
+            "penalty:PULLBACK_PRESSURE": 0.0,
+            "penalty:DEFENSE_STATE": 0.0,
+            "penalty:INVALIDATED_STATE": 0.0,
+            "penalty:STALE_INPUT": 0.0
+          },
+          "threshold_snapshot": {
+            "watch": 55.0,
+            "armed": 68.0,
+            "trigger": 80.0,
+            "invalidate": 35.0,
+            "vwap_hold_min_pct": -0.2,
+            "local_break_min_pct": 0.3,
+            "vol_surge_min": 1.8,
+            "turnover_ok_min": 0.8,
+            "turnover_ok_max": 2.8
+          },
+          "reason_codes": [
+            "FIRST_OPEN_RESEAL_ACTIVE",
+            "TURNOVER_OK_ACTIVE",
+            "VOL_SURGE_ACTIVE",
+            "VWAP_HOLD_ACTIVE"
+          ],
+          "delta_explanation": [
+            "INITIAL_SCORE 62.17 from first intraday event"
+          ],
+          "source_refs": [
+            "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:31:00+08:00"
+          ]
+        },
+        "signal_transition": {
+          "symbol": "SZSE.002463",
+          "event_time": "2026-04-17T09:31:00+08:00",
+          "from_state": "IDLE",
+          "to_state": "WATCH",
+          "changed": true,
+          "reason_codes": [
+            "WATCH_THRESHOLD_MET"
+          ],
+          "explanation": "IDLE->WATCH total=62.17 price_change=4.02% pullback=0.28%",
+          "source_refs": [
+            "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:31:00+08:00"
+          ]
+        },
+        "provider_context": {
+          "symbol_state": {
+            "state": "healthy",
+            "reason_codes": [],
+            "overall_state": "healthy"
+          },
+          "overview": {
+            "overall_state": "healthy",
+            "states": {
+              "intraday_events": "healthy"
+            },
+            "degraded_capabilities": [],
+            "unavailable_capabilities": [],
+            "conflicting_capabilities": [],
+            "stale_capabilities": [],
+            "manual_review_capabilities": [],
+            "fail_closed_capabilities": [],
+            "fallback_capabilities": [],
+            "reason_codes": []
+          }
+        },
+        "operator_context": {
+          "latest_action_type": "",
+          "reason_codes": [],
+          "source_refs": [],
+          "action_ts": "",
+          "blocks_same_type": false,
+          "blocking_reason_code": ""
+        }
+      }
+    },
+    {
+      "recommendation_key": "SZSE.002463|2026-04-17T09:35:00+08:00|trigger_confirm_attention",
+      "recommendation_type": "trigger_confirm_attention",
+      "symbol": "SZSE.002463",
+      "event_id": "evt-002463-0935",
+      "event_time": "2026-04-17T09:35:00+08:00",
+      "signal_state": "TRIGGERED",
+      "prerequisites": [
+        "state=TRIGGERED",
+        "breakout_confirmed",
+        "score>=80.00"
+      ],
+      "invalidation_conditions": [
+        "state=DEFENSE",
+        "state=INVALIDATED",
+        "breakout failure on new event"
+      ],
+      "confidence": 0.8758,
+      "urgency": "high",
+      "reason_codes": [
+        "BREAKOUT_CONFIRMED",
+        "CLI_SMOKE_ACK",
+        "FIRST_OPEN_RESEAL_ACTIVE",
+        "LOCAL_BREAK_CONFIRM_ACTIVE",
+        "TURNOVER_OK_ACTIVE",
+        "VOL_SURGE_ACTIVE",
+        "VWAP_HOLD_ACTIVE"
+      ],
+      "source_refs": [
+        "20260417_20260418074912",
+        "cli:test",
+        "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:35:00+08:00"
+      ],
+      "score_snapshot": {
+        "symbol": "SZSE.002463",
+        "event_time": "2026-04-17T09:35:00+08:00",
+        "total_score": 87.5758,
+        "previous_total_score": 62.1728,
+        "score_delta": 25.403,
+        "static_component_breakdown": {
+          "performance": 9.3373,
+          "capital": 14.0551,
+          "technical": 14.0551
+        },
+        "dynamic_component_breakdown": {
+          "VWAP_HOLD": 8.1282,
+          "LOCAL_BREAK_CONFIRM": 18.0,
+          "VOL_SURGE": 10.0,
+          "TURNOVER_OK": 8.0,
+          "FIRST_OPEN_RESEAL": 6.0
+        },
+        "penalty_breakdown": {
+          "SECOND_OPEN_FAIL": 0.0,
+          "PULLBACK_PRESSURE": 0.0,
+          "DEFENSE_STATE": 0.0,
+          "INVALIDATED_STATE": 0.0,
+          "STALE_INPUT": 0.0
+        },
+        "component_scores": {
+          "static_total": 37.4475,
+          "dynamic_total": 50.1282,
+          "penalty_total": 0.0,
+          "static:performance": 9.3373,
+          "static:capital": 14.0551,
+          "static:technical": 14.0551,
+          "dynamic:VWAP_HOLD": 8.1282,
+          "dynamic:LOCAL_BREAK_CONFIRM": 18.0,
+          "dynamic:VOL_SURGE": 10.0,
+          "dynamic:TURNOVER_OK": 8.0,
+          "dynamic:FIRST_OPEN_RESEAL": 6.0,
+          "penalty:SECOND_OPEN_FAIL": 0.0,
+          "penalty:PULLBACK_PRESSURE": 0.0,
+          "penalty:DEFENSE_STATE": 0.0,
+          "penalty:INVALIDATED_STATE": 0.0,
+          "penalty:STALE_INPUT": 0.0
+        },
+        "threshold_snapshot": {
+          "watch": 55.0,
+          "armed": 68.0,
+          "trigger": 80.0,
+          "invalidate": 35.0,
+          "vwap_hold_min_pct": -0.2,
+          "local_break_min_pct": 0.3,
+          "vol_surge_min": 1.8,
+          "turnover_ok_min": 0.8,
+          "turnover_ok_max": 2.8
+        },
+        "reason_codes": [
+          "FIRST_OPEN_RESEAL_ACTIVE",
+          "LOCAL_BREAK_CONFIRM_ACTIVE",
+          "TURNOVER_OK_ACTIVE",
+          "VOL_SURGE_ACTIVE",
+          "VWAP_HOLD_ACTIVE"
+        ],
+        "delta_explanation": [
+          "dynamic:LOCAL_BREAK_CONFIRM +18.00",
+          "dynamic:VOL_SURGE +6.47",
+          "dynamic:VWAP_HOLD +0.93",
+          "TOTAL +25.40 (62.17->87.58)"
+        ],
+        "source_refs": [
+          "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:35:00+08:00"
+        ]
+      },
+      "operator_explanation": "Trigger confirmed. Treat as paper-only attention item and verify continuation quality.",
+      "should_publish": true,
+      "suppression_decision": {
+        "suppressed": false,
+        "reason_codes": [],
+        "explanation": "Recommendation is publishable."
+      },
+      "disclaimer": "paper-only / semi-auto suggestion only",
+      "evidence": {
+        "trade_date": "2026-04-17",
+        "event_id": "evt-002463-0935",
+        "event_time": "2026-04-17T09:35:00+08:00",
+        "symbol": "SZSE.002463",
+        "reason_codes": [
+          "BREAKOUT_CONFIRMED",
+          "FIRST_OPEN_RESEAL_ACTIVE",
+          "LOCAL_BREAK_CONFIRM_ACTIVE",
+          "TURNOVER_OK_ACTIVE",
+          "VOL_SURGE_ACTIVE",
+          "VWAP_HOLD_ACTIVE"
+        ],
+        "source_refs": [
+          "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:35:00+08:00"
+        ],
+        "score_snapshot": {
+          "symbol": "SZSE.002463",
+          "event_time": "2026-04-17T09:35:00+08:00",
+          "total_score": 87.5758,
+          "previous_total_score": 62.1728,
+          "score_delta": 25.403,
+          "static_component_breakdown": {
+            "performance": 9.3373,
+            "capital": 14.0551,
+            "technical": 14.0551
+          },
+          "dynamic_component_breakdown": {
+            "VWAP_HOLD": 8.1282,
+            "LOCAL_BREAK_CONFIRM": 18.0,
+            "VOL_SURGE": 10.0,
+            "TURNOVER_OK": 8.0,
+            "FIRST_OPEN_RESEAL": 6.0
+          },
+          "penalty_breakdown": {
+            "SECOND_OPEN_FAIL": 0.0,
+            "PULLBACK_PRESSURE": 0.0,
+            "DEFENSE_STATE": 0.0,
+            "INVALIDATED_STATE": 0.0,
+            "STALE_INPUT": 0.0
+          },
+          "component_scores": {
+            "static_total": 37.4475,
+            "dynamic_total": 50.1282,
+            "penalty_total": 0.0,
+            "static:performance": 9.3373,
+            "static:capital": 14.0551,
+            "static:technical": 14.0551,
+            "dynamic:VWAP_HOLD": 8.1282,
+            "dynamic:LOCAL_BREAK_CONFIRM": 18.0,
+            "dynamic:VOL_SURGE": 10.0,
+            "dynamic:TURNOVER_OK": 8.0,
+            "dynamic:FIRST_OPEN_RESEAL": 6.0,
+            "penalty:SECOND_OPEN_FAIL": 0.0,
+            "penalty:PULLBACK_PRESSURE": 0.0,
+            "penalty:DEFENSE_STATE": 0.0,
+            "penalty:INVALIDATED_STATE": 0.0,
+            "penalty:STALE_INPUT": 0.0
+          },
+          "threshold_snapshot": {
+            "watch": 55.0,
+            "armed": 68.0,
+            "trigger": 80.0,
+            "invalidate": 35.0,
+            "vwap_hold_min_pct": -0.2,
+            "local_break_min_pct": 0.3,
+            "vol_surge_min": 1.8,
+            "turnover_ok_min": 0.8,
+            "turnover_ok_max": 2.8
+          },
+          "reason_codes": [
+            "FIRST_OPEN_RESEAL_ACTIVE",
+            "LOCAL_BREAK_CONFIRM_ACTIVE",
+            "TURNOVER_OK_ACTIVE",
+            "VOL_SURGE_ACTIVE",
+            "VWAP_HOLD_ACTIVE"
+          ],
+          "delta_explanation": [
+            "dynamic:LOCAL_BREAK_CONFIRM +18.00",
+            "dynamic:VOL_SURGE +6.47",
+            "dynamic:VWAP_HOLD +0.93",
+            "TOTAL +25.40 (62.17->87.58)"
+          ],
+          "source_refs": [
+            "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:35:00+08:00"
+          ]
+        },
+        "signal_transition": {
+          "symbol": "SZSE.002463",
+          "event_time": "2026-04-17T09:35:00+08:00",
+          "from_state": "WATCH",
+          "to_state": "TRIGGERED",
+          "changed": true,
+          "reason_codes": [
+            "BREAKOUT_CONFIRMED"
+          ],
+          "explanation": "WATCH->TRIGGERED total=87.58 price_change=6.61% pullback=0.27%",
+          "source_refs": [
+            "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:35:00+08:00"
+          ]
+        },
+        "provider_context": {
+          "symbol_state": {
+            "state": "healthy",
+            "reason_codes": [],
+            "overall_state": "healthy"
+          },
+          "overview": {
+            "overall_state": "healthy",
+            "states": {
+              "intraday_events": "healthy"
+            },
+            "degraded_capabilities": [],
+            "unavailable_capabilities": [],
+            "conflicting_capabilities": [],
+            "stale_capabilities": [],
+            "manual_review_capabilities": [],
+            "fail_closed_capabilities": [],
+            "fallback_capabilities": [],
+            "reason_codes": []
+          }
+        },
+        "operator_context": {
+          "latest_action_type": "acknowledge_alert",
+          "reason_codes": [
+            "CLI_SMOKE_ACK"
+          ],
+          "source_refs": [
+            "cli:test"
+          ],
+          "action_ts": "2026-04-18T07:49:09.388270+00:00",
+          "blocks_same_type": false,
+          "blocking_reason_code": ""
+        }
+      }
+    },
+    {
+      "recommendation_key": "SZSE.001309|2026-04-17T09:38:00+08:00|continue_watch",
+      "recommendation_type": "continue_watch",
+      "symbol": "SZSE.001309",
+      "event_id": "evt-001309-0938",
+      "event_time": "2026-04-17T09:38:00+08:00",
+      "signal_state": "WATCH",
+      "prerequisites": [
+        "state=WATCH",
+        "score>=55.00"
+      ],
+      "invalidation_conditions": [
+        "state=DEFENSE",
+        "state=INVALIDATED",
+        "source_health_conflict"
+      ],
+      "confidence": 0.5861,
+      "urgency": "low",
+      "reason_codes": [
+        "TURNOVER_OK_ACTIVE",
+        "VOL_SURGE_ACTIVE",
+        "VWAP_HOLD_ACTIVE",
+        "WATCH_THRESHOLD_MET"
+      ],
+      "source_refs": [
+        "20260417_20260418074912",
+        "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:38:00+08:00"
+      ],
+      "score_snapshot": {
+        "symbol": "SZSE.001309",
+        "event_time": "2026-04-17T09:38:00+08:00",
+        "total_score": 58.613,
+        "previous_total_score": 41.6348,
+        "score_delta": 16.9782,
+        "static_component_breakdown": {
+          "performance": 12.0374,
+          "capital": 12.6461,
+          "technical": 12.6461
+        },
+        "dynamic_component_breakdown": {
+          "VWAP_HOLD": 8.5776,
+          "LOCAL_BREAK_CONFIRM": 0.0,
+          "VOL_SURGE": 4.7059,
+          "TURNOVER_OK": 8.0,
+          "FIRST_OPEN_RESEAL": 0.0
+        },
+        "penalty_breakdown": {
+          "SECOND_OPEN_FAIL": 0.0,
+          "PULLBACK_PRESSURE": 0.0,
+          "DEFENSE_STATE": 0.0,
+          "INVALIDATED_STATE": 0.0,
+          "STALE_INPUT": 0.0
+        },
+        "component_scores": {
+          "static_total": 37.3295,
+          "dynamic_total": 21.2835,
+          "penalty_total": 0.0,
+          "static:performance": 12.0374,
+          "static:capital": 12.6461,
+          "static:technical": 12.6461,
+          "dynamic:VWAP_HOLD": 8.5776,
+          "dynamic:LOCAL_BREAK_CONFIRM": 0.0,
+          "dynamic:VOL_SURGE": 4.7059,
+          "dynamic:TURNOVER_OK": 8.0,
+          "dynamic:FIRST_OPEN_RESEAL": 0.0,
+          "penalty:SECOND_OPEN_FAIL": 0.0,
+          "penalty:PULLBACK_PRESSURE": 0.0,
+          "penalty:DEFENSE_STATE": 0.0,
+          "penalty:INVALIDATED_STATE": 0.0,
+          "penalty:STALE_INPUT": 0.0
+        },
+        "threshold_snapshot": {
+          "watch": 55.0,
+          "armed": 68.0,
+          "trigger": 80.0,
+          "invalidate": 35.0,
+          "vwap_hold_min_pct": -0.2,
+          "local_break_min_pct": 0.3,
+          "vol_surge_min": 1.8,
+          "turnover_ok_min": 0.8,
+          "turnover_ok_max": 2.8
+        },
+        "reason_codes": [
+          "TURNOVER_OK_ACTIVE",
+          "VOL_SURGE_ACTIVE",
+          "VWAP_HOLD_ACTIVE"
+        ],
+        "delta_explanation": [
+          "dynamic:TURNOVER_OK +8.00",
+          "dynamic:VOL_SURGE +4.71",
+          "dynamic:VWAP_HOLD +4.27",
+          "TOTAL +16.98 (41.63->58.61)"
+        ],
+        "source_refs": [
+          "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:38:00+08:00"
+        ]
+      },
+      "operator_explanation": "Watch setup is valid. Continue monitoring confirmation quality and liquidity support.",
+      "should_publish": true,
+      "suppression_decision": {
+        "suppressed": false,
+        "reason_codes": [],
+        "explanation": "Recommendation is publishable."
+      },
+      "disclaimer": "paper-only / semi-auto suggestion only",
+      "evidence": {
+        "trade_date": "2026-04-17",
+        "event_id": "evt-001309-0938",
+        "event_time": "2026-04-17T09:38:00+08:00",
+        "symbol": "SZSE.001309",
+        "reason_codes": [
+          "TURNOVER_OK_ACTIVE",
+          "VOL_SURGE_ACTIVE",
+          "VWAP_HOLD_ACTIVE",
+          "WATCH_THRESHOLD_MET"
+        ],
+        "source_refs": [
+          "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:38:00+08:00"
+        ],
+        "score_snapshot": {
+          "symbol": "SZSE.001309",
+          "event_time": "2026-04-17T09:38:00+08:00",
+          "total_score": 58.613,
+          "previous_total_score": 41.6348,
+          "score_delta": 16.9782,
+          "static_component_breakdown": {
+            "performance": 12.0374,
+            "capital": 12.6461,
+            "technical": 12.6461
+          },
+          "dynamic_component_breakdown": {
+            "VWAP_HOLD": 8.5776,
+            "LOCAL_BREAK_CONFIRM": 0.0,
+            "VOL_SURGE": 4.7059,
+            "TURNOVER_OK": 8.0,
+            "FIRST_OPEN_RESEAL": 0.0
+          },
+          "penalty_breakdown": {
+            "SECOND_OPEN_FAIL": 0.0,
+            "PULLBACK_PRESSURE": 0.0,
+            "DEFENSE_STATE": 0.0,
+            "INVALIDATED_STATE": 0.0,
+            "STALE_INPUT": 0.0
+          },
+          "component_scores": {
+            "static_total": 37.3295,
+            "dynamic_total": 21.2835,
+            "penalty_total": 0.0,
+            "static:performance": 12.0374,
+            "static:capital": 12.6461,
+            "static:technical": 12.6461,
+            "dynamic:VWAP_HOLD": 8.5776,
+            "dynamic:LOCAL_BREAK_CONFIRM": 0.0,
+            "dynamic:VOL_SURGE": 4.7059,
+            "dynamic:TURNOVER_OK": 8.0,
+            "dynamic:FIRST_OPEN_RESEAL": 0.0,
+            "penalty:SECOND_OPEN_FAIL": 0.0,
+            "penalty:PULLBACK_PRESSURE": 0.0,
+            "penalty:DEFENSE_STATE": 0.0,
+            "penalty:INVALIDATED_STATE": 0.0,
+            "penalty:STALE_INPUT": 0.0
+          },
+          "threshold_snapshot": {
+            "watch": 55.0,
+            "armed": 68.0,
+            "trigger": 80.0,
+            "invalidate": 35.0,
+            "vwap_hold_min_pct": -0.2,
+            "local_break_min_pct": 0.3,
+            "vol_surge_min": 1.8,
+            "turnover_ok_min": 0.8,
+            "turnover_ok_max": 2.8
+          },
+          "reason_codes": [
+            "TURNOVER_OK_ACTIVE",
+            "VOL_SURGE_ACTIVE",
+            "VWAP_HOLD_ACTIVE"
+          ],
+          "delta_explanation": [
+            "dynamic:TURNOVER_OK +8.00",
+            "dynamic:VOL_SURGE +4.71",
+            "dynamic:VWAP_HOLD +4.27",
+            "TOTAL +16.98 (41.63->58.61)"
+          ],
+          "source_refs": [
+            "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:38:00+08:00"
+          ]
+        },
+        "signal_transition": {
+          "symbol": "SZSE.001309",
+          "event_time": "2026-04-17T09:38:00+08:00",
+          "from_state": "IDLE",
+          "to_state": "WATCH",
+          "changed": true,
+          "reason_codes": [
+            "WATCH_THRESHOLD_MET"
+          ],
+          "explanation": "IDLE->WATCH total=58.61 price_change=3.18% pullback=0.09%",
+          "source_refs": [
+            "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T09:38:00+08:00"
+          ]
+        },
+        "provider_context": {
+          "symbol_state": {
+            "state": "healthy",
+            "reason_codes": [],
+            "overall_state": "healthy"
+          },
+          "overview": {
+            "overall_state": "healthy",
+            "states": {
+              "intraday_events": "healthy"
+            },
+            "degraded_capabilities": [],
+            "unavailable_capabilities": [],
+            "conflicting_capabilities": [],
+            "stale_capabilities": [],
+            "manual_review_capabilities": [],
+            "fail_closed_capabilities": [],
+            "fallback_capabilities": [],
+            "reason_codes": []
+          }
+        },
+        "operator_context": {
+          "latest_action_type": "",
+          "reason_codes": [],
+          "source_refs": [],
+          "action_ts": "",
+          "blocks_same_type": false,
+          "blocking_reason_code": ""
+        }
+      }
+    },
+    {
+      "recommendation_key": "SZSE.002463|2026-04-17T10:10:00+08:00|defense_reduce_attention",
+      "recommendation_type": "defense_reduce_attention",
+      "symbol": "SZSE.002463",
+      "event_id": "evt-002463-1010",
+      "event_time": "2026-04-17T10:10:00+08:00",
+      "signal_state": "DEFENSE",
+      "prerequisites": [
+        "state=DEFENSE",
+        "pullback>=3.36%"
+      ],
+      "invalidation_conditions": [
+        "fresh trigger confirmation on new event"
+      ],
+      "confidence": 0.2801,
+      "urgency": "critical",
+      "reason_codes": [
+        "DEFENSE_PULLBACK_TRIGGERED",
+        "DEFENSE_STATE_ACTIVE",
+        "MANUAL_DEFENSE_ESCALATION",
+        "PULLBACK_PRESSURE",
+        "SECOND_OPEN_FAIL_ACTIVE",
+        "TURNOVER_OK_ACTIVE",
+        "VOL_SURGE_ACTIVE"
+      ],
+      "source_refs": [
+        "20260417_20260418074912",
+        "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T10:10:00+08:00",
+        "operator_note:desk-final"
+      ],
+      "score_snapshot": {
+        "symbol": "SZSE.002463",
+        "event_time": "2026-04-17T10:10:00+08:00",
+        "total_score": 28.0067,
+        "previous_total_score": 87.5758,
+        "score_delta": -59.5691,
+        "static_component_breakdown": {
+          "performance": 9.3373,
+          "capital": 14.0551,
+          "technical": 14.0551
+        },
+        "dynamic_component_breakdown": {
+          "VWAP_HOLD": 0.0,
+          "LOCAL_BREAK_CONFIRM": 0.0,
+          "VOL_SURGE": 10.0,
+          "TURNOVER_OK": 8.0,
+          "FIRST_OPEN_RESEAL": 0.0
+        },
+        "penalty_breakdown": {
+          "SECOND_OPEN_FAIL": 12.0,
+          "PULLBACK_PRESSURE": 7.4408,
+          "DEFENSE_STATE": 8.0,
+          "INVALIDATED_STATE": 0.0,
+          "STALE_INPUT": 0.0
+        },
+        "component_scores": {
+          "static_total": 37.4475,
+          "dynamic_total": 18.0,
+          "penalty_total": 27.4408,
+          "static:performance": 9.3373,
+          "static:capital": 14.0551,
+          "static:technical": 14.0551,
+          "dynamic:VWAP_HOLD": 0.0,
+          "dynamic:LOCAL_BREAK_CONFIRM": 0.0,
+          "dynamic:VOL_SURGE": 10.0,
+          "dynamic:TURNOVER_OK": 8.0,
+          "dynamic:FIRST_OPEN_RESEAL": 0.0,
+          "penalty:SECOND_OPEN_FAIL": 12.0,
+          "penalty:PULLBACK_PRESSURE": 7.4408,
+          "penalty:DEFENSE_STATE": 8.0,
+          "penalty:INVALIDATED_STATE": 0.0,
+          "penalty:STALE_INPUT": 0.0
+        },
+        "threshold_snapshot": {
+          "watch": 55.0,
+          "armed": 68.0,
+          "trigger": 80.0,
+          "invalidate": 35.0,
+          "vwap_hold_min_pct": -0.2,
+          "local_break_min_pct": 0.3,
+          "vol_surge_min": 1.8,
+          "turnover_ok_min": 0.8,
+          "turnover_ok_max": 2.8
+        },
+        "reason_codes": [
+          "DEFENSE_STATE_ACTIVE",
+          "PULLBACK_PRESSURE",
+          "SECOND_OPEN_FAIL_ACTIVE",
+          "TURNOVER_OK_ACTIVE",
+          "VOL_SURGE_ACTIVE"
+        ],
+        "delta_explanation": [
+          "dynamic:FIRST_OPEN_RESEAL -6.00",
+          "dynamic:LOCAL_BREAK_CONFIRM -18.00",
+          "dynamic:VWAP_HOLD -8.13",
+          "penalty:DEFENSE_STATE -8.00",
+          "penalty:PULLBACK_PRESSURE -7.44",
+          "penalty:SECOND_OPEN_FAIL -12.00",
+          "TOTAL -59.57 (87.58->28.01)"
+        ],
+        "source_refs": [
+          "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T10:10:00+08:00"
+        ]
+      },
+      "operator_explanation": "Defense state active. Reduce attention, tighten review, and avoid aggressive follow-through assumptions.",
+      "should_publish": true,
+      "suppression_decision": {
+        "suppressed": false,
+        "reason_codes": [],
+        "explanation": "Recommendation is publishable."
+      },
+      "disclaimer": "paper-only / semi-auto suggestion only",
+      "evidence": {
+        "trade_date": "2026-04-17",
+        "event_id": "evt-002463-1010",
+        "event_time": "2026-04-17T10:10:00+08:00",
+        "symbol": "SZSE.002463",
+        "reason_codes": [
+          "DEFENSE_PULLBACK_TRIGGERED",
+          "DEFENSE_STATE_ACTIVE",
+          "PULLBACK_PRESSURE",
+          "SECOND_OPEN_FAIL_ACTIVE",
+          "TURNOVER_OK_ACTIVE",
+          "VOL_SURGE_ACTIVE"
+        ],
+        "source_refs": [
+          "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T10:10:00+08:00"
+        ],
+        "score_snapshot": {
+          "symbol": "SZSE.002463",
+          "event_time": "2026-04-17T10:10:00+08:00",
+          "total_score": 28.0067,
+          "previous_total_score": 87.5758,
+          "score_delta": -59.5691,
+          "static_component_breakdown": {
+            "performance": 9.3373,
+            "capital": 14.0551,
+            "technical": 14.0551
+          },
+          "dynamic_component_breakdown": {
+            "VWAP_HOLD": 0.0,
+            "LOCAL_BREAK_CONFIRM": 0.0,
+            "VOL_SURGE": 10.0,
+            "TURNOVER_OK": 8.0,
+            "FIRST_OPEN_RESEAL": 0.0
+          },
+          "penalty_breakdown": {
+            "SECOND_OPEN_FAIL": 12.0,
+            "PULLBACK_PRESSURE": 7.4408,
+            "DEFENSE_STATE": 8.0,
+            "INVALIDATED_STATE": 0.0,
+            "STALE_INPUT": 0.0
+          },
+          "component_scores": {
+            "static_total": 37.4475,
+            "dynamic_total": 18.0,
+            "penalty_total": 27.4408,
+            "static:performance": 9.3373,
+            "static:capital": 14.0551,
+            "static:technical": 14.0551,
+            "dynamic:VWAP_HOLD": 0.0,
+            "dynamic:LOCAL_BREAK_CONFIRM": 0.0,
+            "dynamic:VOL_SURGE": 10.0,
+            "dynamic:TURNOVER_OK": 8.0,
+            "dynamic:FIRST_OPEN_RESEAL": 0.0,
+            "penalty:SECOND_OPEN_FAIL": 12.0,
+            "penalty:PULLBACK_PRESSURE": 7.4408,
+            "penalty:DEFENSE_STATE": 8.0,
+            "penalty:INVALIDATED_STATE": 0.0,
+            "penalty:STALE_INPUT": 0.0
+          },
+          "threshold_snapshot": {
+            "watch": 55.0,
+            "armed": 68.0,
+            "trigger": 80.0,
+            "invalidate": 35.0,
+            "vwap_hold_min_pct": -0.2,
+            "local_break_min_pct": 0.3,
+            "vol_surge_min": 1.8,
+            "turnover_ok_min": 0.8,
+            "turnover_ok_max": 2.8
+          },
+          "reason_codes": [
+            "DEFENSE_STATE_ACTIVE",
+            "PULLBACK_PRESSURE",
+            "SECOND_OPEN_FAIL_ACTIVE",
+            "TURNOVER_OK_ACTIVE",
+            "VOL_SURGE_ACTIVE"
+          ],
+          "delta_explanation": [
+            "dynamic:FIRST_OPEN_RESEAL -6.00",
+            "dynamic:LOCAL_BREAK_CONFIRM -18.00",
+            "dynamic:VWAP_HOLD -8.13",
+            "penalty:DEFENSE_STATE -8.00",
+            "penalty:PULLBACK_PRESSURE -7.44",
+            "penalty:SECOND_OPEN_FAIL -12.00",
+            "TOTAL -59.57 (87.58->28.01)"
+          ],
+          "source_refs": [
+            "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T10:10:00+08:00"
+          ]
+        },
+        "signal_transition": {
+          "symbol": "SZSE.002463",
+          "event_time": "2026-04-17T10:10:00+08:00",
+          "from_state": "TRIGGERED",
+          "to_state": "DEFENSE",
+          "changed": true,
+          "reason_codes": [
+            "DEFENSE_PULLBACK_TRIGGERED"
+          ],
+          "explanation": "TRIGGERED->DEFENSE total=36.01 price_change=3.30% pullback=3.36%",
+          "source_refs": [
+            "local_file:session_events_20260417.jsonl:2026-04-17:2026-04-17T10:10:00+08:00"
+          ]
+        },
+        "provider_context": {
+          "symbol_state": {
+            "state": "healthy",
+            "reason_codes": [],
+            "overall_state": "healthy"
+          },
+          "overview": {
+            "overall_state": "healthy",
+            "states": {
+              "intraday_events": "healthy"
+            },
+            "degraded_capabilities": [],
+            "unavailable_capabilities": [],
+            "conflicting_capabilities": [],
+            "stale_capabilities": [],
+            "manual_review_capabilities": [],
+            "fail_closed_capabilities": [],
+            "fallback_capabilities": [],
+            "reason_codes": []
+          }
+        },
+        "operator_context": {
+          "latest_action_type": "escalate_alert",
+          "reason_codes": [
+            "MANUAL_DEFENSE_ESCALATION"
+          ],
+          "source_refs": [
+            "operator_note:desk-final"
+          ],
+          "action_ts": "2026-04-17T11:47:37.617750+00:00",
+          "blocks_same_type": false,
+          "blocking_reason_code": ""
+        }
+      }
+    }
+  ]
+}

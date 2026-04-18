@@ -1,0 +1,18 @@
+{
+  "action_id": "44ee1202046ee1b2",
+  "trade_date": "2026-04-17",
+  "action_ts": "2026-04-17T12:36:14.609555+00:00",
+  "operator_id": "cli-smoke",
+  "action_type": "acknowledge_alert",
+  "symbol": "SZSE.002463",
+  "event_time": "2026-04-17T09:35:00+08:00",
+  "alert_tier": "trigger",
+  "target_key": "SZSE.002463|2026-04-17T09:35:00+08:00|trigger",
+  "reason_codes": [
+    "CLI_SMOKE_ACK"
+  ],
+  "source_refs": [
+    "cli:test"
+  ],
+  "note": ""
+}

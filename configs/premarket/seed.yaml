@@ -1,0 +1,8 @@
+include_approved: true
+include_pending: true
+include_manual_review: false
+include_provisional_when_unverified: true
+approved_tier: core
+pending_tier: observe
+provisional_tier: observe
+max_watchlist_size: 20

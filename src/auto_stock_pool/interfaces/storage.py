@@ -6,7 +6,7 @@ from dataclasses import is_dataclass
 from pathlib import Path
 from typing import Any, Iterable, Protocol
 
-from auto_stock_pool.domain.models import serialize_value
+from ..domain.models import serialize_value
 
 
 class ArtifactStore(Protocol):

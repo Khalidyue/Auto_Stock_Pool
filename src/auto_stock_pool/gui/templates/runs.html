@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% import "_helpers.html" as ui %}
+
+{% block content %}
+  <section class="summary-grid">
+    <article class="summary-card">
+      <p class="kicker">Runner Active</p>
+      <p class="metric">{{ "yes" if payload.runner.active else "no" }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Monitor Status</p>
+      <p class="metric">{{ payload.monitor.status }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Registry Rows</p>
+      <p class="metric">{{ payload.registry|length }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Checkpoints</p>
+      <p class="metric">{{ payload.checkpoints|length }}</p>
+    </article>
+  </section>
+
+  <section class="split-grid">
+    <article class="content-card">
+      <div>
+        <h2>Run Backtest</h2>
+        <p class="muted">GUI wraps the existing backtest command without changing the replay engine.</p>
+      </div>
+      <form class="job-form" data-api-post="{{ url_for('job_api', job_name='run-backtest') }}">
+        <input type="hidden" name="base_dir" value="{{ shell.context.base_dir }}">
+        <input type="hidden" name="profile" value="{{ shell.context.profile }}">
+        <label>
+          <span>Start Date</span>
+          <input type="date" name="start_date" value="{{ shell.context.trade_date }}">
+        </label>
+        <label>
+          <span>End Date</span>
+          <input type="date" name="end_date" value="{{ shell.context.trade_date }}">
+        </label>
+        <button type="submit">Run Backtest</button>
+        <div class="form-result js-form-result">Use this for one-off backtest or replay contract checks.</div>
+      </form>
+    </article>
+
+    <article class="content-card">
+      <div>
+        <h2>Runner / Monitor Snapshot</h2>
+        <p class="muted">This is the in-memory control plane state for the local GUI process.</p>
+      </div>
+      <pre class="form-result">{{ payload.runner | tojson(indent=2) }}</pre>
+      <pre class="form-result">{{ payload.monitor | tojson(indent=2) }}</pre>
+    </article>
+  </section>
+
+  <section class="content-card">
+    <div>
+      <h2>Recent Run Registry</h2>
+      <p class="muted">Registry and checkpoint artifacts are the durable source of truth when run summaries collide.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Job</th>
+            <th>Status</th>
+            <th>Profile</th>
+            <th>Trade / Date Range</th>
+            <th>Run Id</th>
+            <th>Completed At</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in payload.registry %}
+            <tr>
+              <td>{{ item.job_name }}</td>
+              <td>{{ item.status }}</td>
+              <td>{{ item.profile_name }}</td>
+              <td class="mono">
+                {{ item.get('metadata', {}).get('trade_date') or item.get('metadata', {}).get('start_date') or "-" }}
+                {% if item.get('metadata', {}).get('end_date') %}
+                  -> {{ item.get('metadata', {}).get('end_date') }}
+                {% endif %}
+              </td>
+              <td class="mono">{{ item.run_id or "-" }}</td>
+              <td class="mono">{{ item.completed_at or item.started_at }}</td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="6" class="muted">No registry entries available.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="split-grid">
+    <article class="content-card">
+      <div>
+        <h2>Checkpoint Files</h2>
+        <p class="muted">These files are safer than same-day run summaries when comparing profile/source variants.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Job</th>
+              <th>Status</th>
+              <th>Run Id</th>
+              <th>Trade Date</th>
+              <th>Path</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for item in payload.checkpoints %}
+            <tr>
+              <td>{{ item.job_name or "-" }}</td>
+              <td>{{ item.status or "-" }}</td>
+              <td class="mono">{{ item.run_id or "-" }}</td>
+              <td class="mono">{{ item.get('trade_date') or item.get('metadata', {}).get('trade_date') or "-" }}</td>
+              <td class="mono">{{ item._path }}</td>
+            </tr>
+            {% else %}
+              <tr>
+                <td colspan="5" class="muted">No checkpoint files available.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="content-card">
+      <div>
+        <h2>GUI Command Catalog</h2>
+        <p class="muted">These are the existing repository commands now exposed through the local dashboard.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Command</th>
+              <th>Label</th>
+              <th>Primary Page</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in payload.commands %}
+              <tr>
+                <td class="mono">{{ item.name }}</td>
+                <td>{{ item.label }}</td>
+                <td>{{ item.page }}</td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="3" class="muted">No command metadata available.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+{% endblock %}

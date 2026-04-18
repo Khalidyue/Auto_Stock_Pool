@@ -1,0 +1,24 @@
+{
+  "trade_date": "2026-04-17",
+  "verification_session_date": "2026-04-20",
+  "current_run_id": "20260417_20260418074911",
+  "previous_run_id": "20260417_20260418074910",
+  "current_queue_hash": "0703d4b5a93b98c9",
+  "previous_queue_hash": "0703d4b5a93b98c9",
+  "idempotent_replay": true,
+  "counts": {
+    "resolved_approved": 0,
+    "resolved_rejected": 0,
+    "still_pending": 1,
+    "newly_unresolved": 0,
+    "other": 0
+  },
+  "transitions": [
+    {
+      "symbol": "SZSE.001309",
+      "from_state": "PENDING_SECONDARY",
+      "to_state": "PENDING_SECONDARY",
+      "transition_type": "still_pending"
+    }
+  ]
+}

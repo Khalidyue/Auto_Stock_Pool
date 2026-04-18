@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% import "_helpers.html" as ui %}
+
+{% block content %}
+  <section class="summary-grid">
+    <article class="summary-card">
+      <p class="kicker">Tracked Symbols</p>
+      <p class="metric">{{ payload.summary.tracked_symbols }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Emitted Alerts</p>
+      <p class="metric">{{ payload.summary.alert_count }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Recommendations</p>
+      <p class="metric">{{ payload.summary.recommendation_count }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Provider State</p>
+      <p class="metric">{{ payload.summary.provider_state }}</p>
+    </article>
+  </section>
+
+  <section class="split-grid">
+    <article class="content-card">
+      <div>
+        <h2>Run Intraday Session</h2>
+        <p class="muted">Single-shot execution reuses the existing <code>run-intraday-session</code> job. Real source remains canary-only.</p>
+      </div>
+      <form class="job-form" data-api-post="{{ url_for('job_api', job_name='run-intraday-session') }}">
+        {{ ui.context_hidden(shell) }}
+        <label>
+          <span>Event Source</span>
+          <select name="event_source">
+            <option value="profile">profile</option>
+            <option value="replay" selected>replay</option>
+            <option value="real">real</option>
+          </select>
+        </label>
+        <label>
+          <span>Event Path</span>
+          <input type="text" name="event_path" placeholder="optional replay or provider override path">
+        </label>
+        <button type="submit">Run Intraday Session</button>
+        <div class="form-result js-form-result">Default recommendation: <code>dev + replay</code>.</div>
+      </form>
+    </article>
+
+    <article class="content-card">
+      <div>
+        <h2>Monitor Scheduler</h2>
+        <p class="muted">Periodic reruns only wrap the existing intraday job. Monitor start is manual, single-context, and single-flight.</p>
+      </div>
+      <div class="pill-row">
+        {{ ui.badge(monitor.status, "success" if monitor.status == "running" else "neutral") }}
+        <span class="pill">backend: <span class="mono" data-monitor-field="scheduler_backend">{{ monitor.scheduler_backend }}</span></span>
+        <span class="pill">source: <span class="mono" data-monitor-field="event_source">{{ monitor.event_source or "-" }}</span></span>
+        <span class="pill">interval: <span class="mono" data-monitor-field="interval_seconds">{{ monitor.interval_seconds or "-" }}</span></span>
+      </div>
+      <form class="monitor-form" data-api-post="{{ url_for('monitor_start_api') }}">
+        {{ ui.context_hidden(shell) }}
+        <label>
+          <span>Monitor Source</span>
+          <select name="monitor_event_source">
+            <option value="replay" selected>replay</option>
+            <option value="real">real (canary only)</option>
+          </select>
+        </label>
+        <label>
+          <span>Interval</span>
+          <select name="interval_seconds">
+            <option value="15">15s</option>
+            <option value="30">30s</option>
+            <option value="60" selected>60s</option>
+          </select>
+        </label>
+        <label>
+          <span>Event Path</span>
+          <input type="text" name="event_path" placeholder="optional path override">
+        </label>
+        <button type="submit">Start Monitor</button>
+        <div class="form-result js-form-result">Use <code>replay</code> by default. <code>real</code> requires <code>intraday_real_canary</code>.</div>
+      </form>
+      <form class="monitor-form" data-api-post="{{ url_for('monitor_stop_api') }}">
+        <button type="submit" class="secondary">Stop Monitor</button>
+        <div class="form-result js-form-result">Last submit: <span data-monitor-field="last_submit_status">{{ monitor.last_submit_status or "-" }}</span></div>
+      </form>
+    </article>
+  </section>
+
+  <section class="split-grid">
+    <article class="content-card">
+      <div>
+        <h2>Provider Health</h2>
+        <p class="muted">Degraded and fallback flags come from <code>intraday_provider_health</code>, not from inferred UI state.</p>
+      </div>
+      <div class="pill-row">
+        {{ ui.badge(payload.provider_summary.state, "warning" if payload.provider_summary.state in ["DEGRADED", "degraded", "missing"] else "success") }}
+        {% if payload.provider_summary.fallback_used %}
+          {{ ui.badge("FALLBACK_USED", "warning") }}
+        {% endif %}
+        {% if payload.provider_summary.manual_review_required %}
+          {{ ui.badge("MANUAL_REVIEW_REQUIRED", "danger") }}
+        {% endif %}
+        {% if shell.context.profile == "intraday_real_canary" %}
+          {{ ui.badge("CANARY", "warning") }}
+        {% endif %}
+      </div>
+      <div class="path-list mono">
+        <code>{{ payload.paths.provider_health }}</code>
+        <code>{{ payload.paths.operator_queue }}</code>
+        <code>{{ payload.paths.decision_summary }}</code>
+      </div>
+      <p class="muted">Selected provider: <span class="mono">{{ payload.provider_summary.selected_provider_name or "-" }}</span></p>
+      <p class="muted">Reason codes: <span class="mono">{{ ui.list_text(payload.provider_summary.reason_codes) }}</span></p>
+    </article>
+
+    <article class="content-card">
+      <div>
+        <h2>Monitor Timeline</h2>
+        <p class="muted">Live status is updated from the in-process monitor state.</p>
+      </div>
+      <div class="inline-list mono">
+        <span>Last Triggered: <span data-monitor-field="last_triggered_at">{{ monitor.last_triggered_at or "-" }}</span></span>
+        <span>Next Run: <span data-monitor-field="next_run_at">{{ monitor.next_run_at or "-" }}</span></span>
+        <span>Last Job Id: <span data-monitor-field="last_job_id">{{ monitor.last_job_id or "-" }}</span></span>
+        <span>Last Error: <span data-monitor-field="last_error">{{ monitor.last_error or "-" }}</span></span>
+      </div>
+    </article>
+  </section>
+
+  <section class="content-card">
+    <div>
+      <h2>Per-Symbol Intraday Overview</h2>
+      <p class="muted">Rows are built from the latest persisted frame, latest emitted alert, latest recommendation, and provider state.</p>
+    </div>
+    {% if not payload.available %}
+      <div class="empty-state">
+        <p>No intraday artifacts are available for the current context.</p>
+        <p class="muted">Run <code>build-premarket-seed</code> then <code>run-intraday-session --event-source replay</code>.</p>
+      </div>
+    {% endif %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Event Time</th>
+            <th>Signal State</th>
+            <th>Total Score</th>
+            <th>Static / Dynamic / Penalty</th>
+            <th>Latest Alert</th>
+            <th>Latest Recommendation</th>
+            <th>Provider</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in payload.symbol_rows %}
+            <tr>
+              <td class="mono">{{ row.symbol }}</td>
+              <td class="mono">{{ row.event_time }}</td>
+              <td>{{ row.signal_state }}</td>
+              <td>{{ row.total_score }}</td>
+              <td>{{ row.static_total }} / {{ row.dynamic_total }} / {{ row.penalty_total }}</td>
+              <td>{{ row.latest_alert or "-" }}<br><span class="muted">{{ row.latest_alert_message }}</span></td>
+              <td>{{ row.latest_recommendation or "-" }}</td>
+              <td>
+                {{ row.provider_state }}
+                {% if row.fallback_used %}
+                  <br>{{ ui.badge("fallback", "warning") }}
+                {% endif %}
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="8" class="muted">No intraday symbol rows available yet.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

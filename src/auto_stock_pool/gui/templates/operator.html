@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% import "_helpers.html" as ui %}
+
+{% block content %}
+  <section class="summary-grid">
+    <article class="summary-card">
+      <p class="kicker">Queue Size</p>
+      <p class="metric">{{ payload.summary.queue_size }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Alert Status Rows</p>
+      <p class="metric">{{ payload.summary.alert_status_count }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Operator Actions</p>
+      <p class="metric">{{ payload.summary.operator_action_count }}</p>
+    </article>
+    <article class="summary-card">
+      <p class="kicker">Manual Inputs</p>
+      <p class="metric">{{ payload.summary.manual_event_count }} / {{ payload.summary.manual_override_count }}</p>
+    </article>
+  </section>
+
+  <section class="split-grid">
+    <article class="content-card">
+      <div>
+        <h2>Record Operator Action</h2>
+        <p class="muted">Actions are always appended to the audited operator log. GUI does not mutate alert state directly.</p>
+      </div>
+      <form class="job-form" data-api-post="{{ url_for('job_api', job_name='record-intraday-action') }}">
+        {{ ui.context_hidden(shell) }}
+        <label>
+          <span>Operator Id</span>
+          <input type="text" name="operator_id" placeholder="desk-1">
+        </label>
+        <label>
+          <span>Action Type</span>
+          <select name="action_type">
+            <option value="acknowledge_alert">acknowledge_alert</option>
+            <option value="suppress_alert">suppress_alert</option>
+            <option value="close_alert">close_alert</option>
+            <option value="escalate_alert">escalate_alert</option>
+            <option value="reopen_alert">reopen_alert</option>
+          </select>
+        </label>
+        <label>
+          <span>Symbol</span>
+          <input type="text" name="symbol" placeholder="SZSE.002463">
+        </label>
+        <label>
+          <span>Event Time</span>
+          <input type="text" name="event_time" placeholder="2026-04-17T09:35:00+08:00">
+        </label>
+        <label>
+          <span>Alert Tier</span>
+          <select name="alert_tier">
+            <option value="watch">watch</option>
+            <option value="trigger" selected>trigger</option>
+            <option value="defense">defense</option>
+            <option value="info">info</option>
+          </select>
+        </label>
+        <label>
+          <span>Follow Up</span>
+          <select name="follow_up_action">
+            <option value="record-only">record-only</option>
+            <option value="record-and-re-evaluate">record-and-re-evaluate</option>
+          </select>
+        </label>
+        <label>
+          <span>Reason Codes</span>
+          <textarea name="reason_codes_text" placeholder="One code per line"></textarea>
+        </label>
+        <label>
+          <span>Source Refs</span>
+          <textarea name="source_refs_text" placeholder="One source ref per line"></textarea>
+        </label>
+        <label>
+          <span>Note</span>
+          <textarea name="note" placeholder="Optional operator note"></textarea>
+        </label>
+        <label>
+          <span>Action Path Override</span>
+          <input type="text" name="action_path" value="{{ payload.path_hints.action_path }}">
+        </label>
+        <label>
+          <span>Manual Event Path</span>
+          <input type="text" name="manual_event_path" value="{{ payload.path_hints.manual_event_path }}">
+        </label>
+        <label>
+          <span>Manual Override Path</span>
+          <input type="text" name="manual_override_path" value="{{ payload.path_hints.manual_override_path }}">
+        </label>
+        <label>
+          <span>Replay Event Path</span>
+          <input type="text" name="event_path" value="{{ payload.path_hints.event_path }}">
+        </label>
+        <button type="submit">Record Action</button>
+        <div class="form-result js-form-result">Use record-and-re-evaluate when you want one audited action plus immediate replay-based refresh.</div>
+      </form>
+    </article>
+
+    <article class="content-card">
+      <div>
+        <h2>Re-Evaluate Intraday</h2>
+        <p class="muted">This replays the current context with baseline events, manual inputs, overrides, and operator actions.</p>
+      </div>
+      <form class="job-form" data-api-post="{{ url_for('job_api', job_name='re-evaluate-intraday') }}">
+        {{ ui.context_hidden(shell) }}
+        <label>
+          <span>Event Path</span>
+          <input type="text" name="event_path" value="{{ payload.path_hints.event_path }}">
+        </label>
+        <label>
+          <span>Action Path</span>
+          <input type="text" name="action_path" value="{{ payload.path_hints.action_path }}">
+        </label>
+        <label>
+          <span>Manual Event Path</span>
+          <input type="text" name="manual_event_path" value="{{ payload.path_hints.manual_event_path }}">
+        </label>
+        <label>
+          <span>Manual Override Path</span>
+          <input type="text" name="manual_override_path" value="{{ payload.path_hints.manual_override_path }}">
+        </label>
+        <button type="submit">Re-Evaluate Current Context</button>
+        <div class="form-result js-form-result">V1 does not upload files. Drop manual files into the expected paths, then trigger re-evaluate.</div>
+      </form>
+      <div class="path-list mono">
+        <code>{{ payload.path_hints.event_path }}</code>
+        <code>{{ payload.path_hints.action_path }}</code>
+        <code>{{ payload.path_hints.manual_event_path }}</code>
+        <code>{{ payload.path_hints.manual_override_path }}</code>
+      </div>
+    </article>
+  </section>
+
+  <section class="split-grid">
+    <article class="content-card">
+      <div>
+        <h2>Operator Queue</h2>
+        <p class="muted">Queue rows show what still needs operator attention and which artifacts/commands are relevant.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Queue State</th>
+              <th>Provider</th>
+              <th>Latest Signal</th>
+              <th>Required Action</th>
+              <th>Reason Codes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in payload.operator_queue.get('items', []) %}
+              <tr>
+                <td class="mono">{{ item.symbol }}</td>
+                <td>{{ item.queue_state }}</td>
+                <td>{{ item.provider_state }}</td>
+                <td>{{ item.latest_signal_state }}</td>
+                <td>{{ item.required_action }}</td>
+                <td>{{ ui.list_text(item.reason_codes) }}</td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="6" class="muted">No operator queue items available.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="content-card">
+      <div>
+        <h2>Alert Status</h2>
+        <p class="muted">This is the operator-facing status view for current alerts.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Alert Key</th>
+              <th>Symbol</th>
+              <th>System Status</th>
+              <th>Operator Status</th>
+              <th>Last Action</th>
+              <th>Reasons</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in payload.alert_status.get('items', []) %}
+              <tr>
+                <td class="mono">{{ item.alert_key }}</td>
+                <td class="mono">{{ item.symbol }}</td>
+                <td>{{ item.system_status }}</td>
+                <td>{{ item.operator_status }}</td>
+                <td>{{ item.operator_action_type or "-" }}</td>
+                <td>{{ ui.list_text(item.operator_reason_codes) }}</td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="6" class="muted">No alert status rows available.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <section class="split-grid">
+    <article class="content-card">
+      <div>
+        <h2>Manual Input Summary</h2>
+        <p class="muted">Counts come from the latest re-evaluation summary.</p>
+      </div>
+      <div class="path-list mono">
+        <code>{{ payload.paths.manual_input_summary }}</code>
+        <code>{{ payload.paths.manual_replay_diff }}</code>
+        <code>{{ payload.paths.operator_actions }}</code>
+      </div>
+      <pre class="form-result">{{ payload.manual_input_summary | tojson(indent=2) }}</pre>
+    </article>
+
+    <article class="content-card">
+      <div>
+        <h2>Manual Replay Diff</h2>
+        <p class="muted">Use this to confirm whether operator actions or manual inputs actually changed the replay outcome.</p>
+      </div>
+      <pre class="form-result">{{ payload.manual_replay_diff | tojson(indent=2) }}</pre>
+    </article>
+  </section>
+{% endblock %}

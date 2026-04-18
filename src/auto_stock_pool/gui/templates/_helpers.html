@@ -1,0 +1,14 @@
+{% macro context_hidden(shell) -%}
+<input type="hidden" name="base_dir" value="{{ shell.context.base_dir }}">
+<input type="hidden" name="profile" value="{{ shell.context.profile }}">
+<input type="hidden" name="trade_date" value="{{ shell.context.trade_date }}">
+<input type="hidden" name="verification_session_date" value="{{ shell.context.verification_session_date }}">
+{%- endmacro %}
+
+{% macro badge(label, tone="neutral") -%}
+<span class="badge badge-{{ tone }}">{{ label }}</span>
+{%- endmacro %}
+
+{% macro list_text(values) -%}
+{{ values|join(", ") if values else "-" }}
+{%- endmacro %}

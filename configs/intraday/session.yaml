@@ -1,0 +1,105 @@
+session:
+  event_source_kind: local_file
+  event_source_mode: replay
+  event_path_template: tests/fixtures/intraday/session_events_{trade_date}.jsonl
+  allow_replay_fallback_on_error: true
+  suppress_alert_on_source_issue: true
+  manual_review_on_source_conflict: true
+  reject_out_of_order_events: true
+  enforce_session_boundaries: true
+  enforce_midday_break: true
+  persist_canonical_event_log: true
+  start_time: "09:30:00"
+  end_time: "15:00:00"
+  midday_break_start: "11:30:00"
+  midday_break_end: "13:00:00"
+  stale_after_seconds: 120
+
+state_machine:
+  watch_score_min: 55.0
+  armed_score_min: 68.0
+  trigger_score_min: 80.0
+  invalidate_score_below: 35.0
+  defense_pullback_pct: 2.5
+
+scoring:
+  static_weight: 0.45
+  seed_tier_multipliers:
+    core: 1.0
+    observe: 0.85
+    manual_review: 0.60
+  vwap_hold_weight: 10.0
+  local_break_confirm_weight: 18.0
+  vol_surge_weight: 10.0
+  turnover_ok_weight: 8.0
+  first_open_reseal_weight: 6.0
+  second_open_fail_penalty: 12.0
+  pullback_penalty_max: 10.0
+  defense_state_penalty: 8.0
+  invalidated_state_penalty: 15.0
+  stale_input_penalty: 12.0
+  vwap_hold_min_pct: -0.2
+  vwap_hold_full_pct: 1.5
+  local_break_min_pct: 0.3
+  local_break_full_pct: 1.8
+  vol_surge_min: 1.8
+  vol_surge_full: 3.5
+  turnover_ok_min: 0.8
+  turnover_ok_max: 2.8
+  first_open_window_events: 3
+  first_open_reseal_dip_pct: 0.3
+  first_open_reseal_reclaim_pct: 0.15
+  second_open_fail_window_events: 8
+  second_open_fail_attempt_pct: 1.0
+  second_open_fail_below_vwap_pct: 0.3
+  second_open_fail_pullback_pct: 2.2
+  pullback_penalty_start_pct: 1.5
+  pullback_penalty_full_pct: 4.0
+  clamp_min: 0.0
+  clamp_max: 100.0
+
+alerts:
+  watch_min_score: 55.0
+  trigger_min_score: 80.0
+  defense_min_score: 70.0
+  cooldown_minutes: 5
+  cooldown_minutes_by_type:
+    watch_alert: 5
+    trigger_alert: 5
+    defense_alert: 3
+  escalation_min_score_delta: 8.0
+  evidence_strength_min_delta: 6.0
+  allow_emit_on_state_upgrade: true
+  allow_emit_on_risk_worsen: true
+  source_issue_entry_suppression_enabled: true
+  source_issue_defense_allow_publish: true
+  operator_suppression_blocks_same_type: true
+  persist_suppressed_alerts: true
+
+recommendations:
+  entry_min_score: 55.0
+  trigger_min_score: 80.0
+  defense_min_score: 35.0
+  low_confidence_score: 40.0
+  medium_confidence_score: 60.0
+  high_confidence_score: 80.0
+  source_issue_confidence_penalty: 0.25
+  stale_confidence_penalty: 0.20
+  conflict_confidence_penalty: 0.35
+  protective_publish_on_source_issue: true
+  disclaimer: "paper-only / semi-auto suggestion only"
+
+replay:
+  persist_event_log: true
+  persist_state_log: true
+  persist_score_log: true
+  persist_alert_log: true
+  persist_advice_log: true
+
+operator:
+  actions_path_template: runtime/reviews/intraday/operator_actions_{trade_date}.jsonl
+  manual_event_import_path_template: runtime/manual/intraday_events_{trade_date}.jsonl
+  manual_override_path_template: runtime/manual/intraday_overrides_{trade_date}.jsonl
+  operator_artifact_dir: runtime/reviews/intraday
+  require_reason_codes: true
+  require_source_refs: true

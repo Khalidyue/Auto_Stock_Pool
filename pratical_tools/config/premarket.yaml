@@ -1,0 +1,32 @@
+lookback_days: 40
+allowed_boards:
+  - sh_main
+  - sz_main
+  - chinext
+  - star
+weights:
+  performance: 0.5
+  technical: 0.25
+  capital: 0.25
+performance:
+  min_net_profit_yoy: 50.0
+  net_profit_yoy_full_score: 150.0
+  revenue_yoy_bonus_threshold: 0.6
+  reject_profit_quality_flags:
+    - non_recurring_dominant
+capital:
+  volume_ratio_min: 1.5
+  volume_ratio_max: 3.0
+  turnover_rate_min: 3.0
+  turnover_rate_max: 8.0
+technical:
+  ma_windows:
+    - 5
+    - 10
+    - 20
+  breakout_lookback_days: 20
+  volume_ratio_min: 1.5
+  turnover_rate_min: 3.0
+  pct_chg_min: 2.0
+  max_consecutive_large_gain_days: 2
+  large_gain_threshold_pct: 5.0

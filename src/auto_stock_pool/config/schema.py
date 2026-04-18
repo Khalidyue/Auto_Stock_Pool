@@ -21,6 +21,7 @@ class PathsConfig:
     candidates_dir: str
     backtests_dir: str
     dry_run_dir: str
+    reviews_dir: str
     logs_dir: str
     manifests_dir: str
 
@@ -180,6 +181,151 @@ class ExecutionConfig:
 
 
 @dataclass(slots=True)
+class PremarketSeedConfig:
+    include_approved: bool = True
+    include_pending: bool = True
+    include_manual_review: bool = False
+    include_provisional_when_unverified: bool = True
+    approved_tier: str = "core"
+    pending_tier: str = "observe"
+    provisional_tier: str = "observe"
+    max_watchlist_size: int = 20
+
+
+@dataclass(slots=True)
+class IntradaySessionConfig:
+    event_source_kind: str = "local_file"
+    event_source_mode: str = "replay"
+    event_path_template: str = "tests/fixtures/intraday/session_events_{trade_date}.jsonl"
+    allow_replay_fallback_on_error: bool = True
+    suppress_alert_on_source_issue: bool = True
+    manual_review_on_source_conflict: bool = True
+    reject_out_of_order_events: bool = True
+    enforce_session_boundaries: bool = True
+    enforce_midday_break: bool = True
+    persist_canonical_event_log: bool = True
+    start_time: str = "09:30:00"
+    end_time: str = "15:00:00"
+    midday_break_start: str = "11:30:00"
+    midday_break_end: str = "13:00:00"
+    stale_after_seconds: int = 120
+
+
+@dataclass(slots=True)
+class IntradayStateMachineConfig:
+    watch_score_min: float = 55.0
+    armed_score_min: float = 68.0
+    trigger_score_min: float = 80.0
+    invalidate_score_below: float = 35.0
+    defense_pullback_pct: float = 2.5
+
+
+@dataclass(slots=True)
+class IntradayScoringConfig:
+    static_weight: float = 0.45
+    seed_tier_multipliers: dict[str, float] = field(
+        default_factory=lambda: {"core": 1.0, "observe": 0.85, "manual_review": 0.60}
+    )
+    vwap_hold_weight: float = 10.0
+    local_break_confirm_weight: float = 18.0
+    vol_surge_weight: float = 10.0
+    turnover_ok_weight: float = 8.0
+    first_open_reseal_weight: float = 6.0
+    second_open_fail_penalty: float = 12.0
+    pullback_penalty_max: float = 10.0
+    defense_state_penalty: float = 8.0
+    invalidated_state_penalty: float = 15.0
+    stale_input_penalty: float = 12.0
+    vwap_hold_min_pct: float = -0.2
+    vwap_hold_full_pct: float = 1.5
+    local_break_min_pct: float = 0.3
+    local_break_full_pct: float = 1.8
+    vol_surge_min: float = 1.8
+    vol_surge_full: float = 3.5
+    turnover_ok_min: float = 0.8
+    turnover_ok_max: float = 2.8
+    first_open_window_events: int = 3
+    first_open_reseal_dip_pct: float = 0.3
+    first_open_reseal_reclaim_pct: float = 0.15
+    second_open_fail_window_events: int = 8
+    second_open_fail_attempt_pct: float = 1.0
+    second_open_fail_below_vwap_pct: float = 0.3
+    second_open_fail_pullback_pct: float = 2.2
+    pullback_penalty_start_pct: float = 1.5
+    pullback_penalty_full_pct: float = 4.0
+    clamp_min: float = 0.0
+    clamp_max: float = 100.0
+
+
+@dataclass(slots=True)
+class IntradayAlertConfig:
+    watch_min_score: float = 55.0
+    trigger_min_score: float = 80.0
+    defense_min_score: float = 70.0
+    cooldown_minutes: int = 5
+    cooldown_minutes_by_type: dict[str, int] = field(
+        default_factory=lambda: {
+            "watch_alert": 5,
+            "trigger_alert": 5,
+            "defense_alert": 3,
+        }
+    )
+    escalation_min_score_delta: float = 8.0
+    evidence_strength_min_delta: float = 6.0
+    allow_emit_on_state_upgrade: bool = True
+    allow_emit_on_risk_worsen: bool = True
+    source_issue_entry_suppression_enabled: bool = True
+    source_issue_defense_allow_publish: bool = True
+    operator_suppression_blocks_same_type: bool = True
+    persist_suppressed_alerts: bool = True
+
+
+@dataclass(slots=True)
+class IntradayRecommendationConfig:
+    entry_min_score: float = 55.0
+    trigger_min_score: float = 80.0
+    defense_min_score: float = 35.0
+    low_confidence_score: float = 40.0
+    medium_confidence_score: float = 60.0
+    high_confidence_score: float = 80.0
+    source_issue_confidence_penalty: float = 0.25
+    stale_confidence_penalty: float = 0.20
+    conflict_confidence_penalty: float = 0.35
+    protective_publish_on_source_issue: bool = True
+    disclaimer: str = "paper-only / semi-auto suggestion only"
+
+
+@dataclass(slots=True)
+class IntradayReplayConfig:
+    persist_event_log: bool = True
+    persist_state_log: bool = True
+    persist_score_log: bool = True
+    persist_alert_log: bool = True
+    persist_advice_log: bool = True
+
+
+@dataclass(slots=True)
+class IntradayOperatorConfig:
+    actions_path_template: str = "runtime/reviews/intraday/operator_actions_{trade_date}.jsonl"
+    manual_event_import_path_template: str = "runtime/manual/intraday_events_{trade_date}.jsonl"
+    manual_override_path_template: str = "runtime/manual/intraday_overrides_{trade_date}.jsonl"
+    operator_artifact_dir: str = "runtime/reviews/intraday"
+    require_reason_codes: bool = True
+    require_source_refs: bool = True
+
+
+@dataclass(slots=True)
+class IntradayConfig:
+    session: IntradaySessionConfig
+    state_machine: IntradayStateMachineConfig
+    scoring: IntradayScoringConfig
+    alerts: IntradayAlertConfig
+    recommendations: IntradayRecommendationConfig
+    replay: IntradayReplayConfig
+    operator: IntradayOperatorConfig
+
+
+@dataclass(slots=True)
 class AppConfig:
     base_dir: Path
     profile_name: str
@@ -189,6 +335,8 @@ class AppConfig:
     strategy: StrategyConfig
     backtest: BacktestConfig
     execution: ExecutionConfig
+    premarket: PremarketSeedConfig
+    intraday: IntradayConfig
     config_hash: str
 
     def path(self, value: str) -> Path:
@@ -227,5 +375,15 @@ class AppConfig:
             },
             "backtest": asdict(self.backtest),
             "execution": asdict(self.execution),
+            "premarket": asdict(self.premarket),
+            "intraday": {
+                "session": asdict(self.intraday.session),
+                "state_machine": asdict(self.intraday.state_machine),
+                "scoring": asdict(self.intraday.scoring),
+                "alerts": asdict(self.intraday.alerts),
+                "recommendations": asdict(self.intraday.recommendations),
+                "replay": asdict(self.intraday.replay),
+                "operator": asdict(self.intraday.operator),
+            },
             "config_hash": self.config_hash,
         }

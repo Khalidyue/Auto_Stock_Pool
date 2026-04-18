@@ -1,0 +1,20 @@
+{
+  "trade_date": "2026-04-17",
+  "run_id": "intraday_20260417_20260418074912",
+  "status": "SUCCEEDED",
+  "paths": {
+    "manual_event_import_path": "F:/Khalid/NEWCODE/Quant/Auto_choosing_A/Auto_Stock_Pool/runtime/manual/intraday_events_20260417.jsonl",
+    "manual_override_path": "F:/Khalid/NEWCODE/Quant/Auto_choosing_A/Auto_Stock_Pool/runtime/manual/intraday_overrides_20260417.jsonl",
+    "operator_actions_path": "F:/Khalid/NEWCODE/Quant/Auto_choosing_A/Auto_Stock_Pool/runtime/reviews/intraday/operator_actions_20260417.jsonl"
+  },
+  "summary": {
+    "manual_event_count": 0,
+    "manual_override_count": 0,
+    "applied_override_count": 0,
+    "unresolved_override_count": 0,
+    "operator_action_count": 9,
+    "merged_input_hash": "",
+    "re_evaluate_command": "python run.py re-evaluate-intraday --base-dir F:\\Khalid\\NEWCODE\\Quant\\Auto_choosing_A\\Auto_Stock_Pool --profile dev --trade-date 2026-04-17 --verification-session-date 2026-04-20"
+  },
+  "override_audit": []
+}

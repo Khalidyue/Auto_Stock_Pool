@@ -7,8 +7,9 @@ name = "auto-stock-pool"
 version = "0.1.0"
 description = "A-share automatic stock selection, replay, and dry-run paper trading scaffold."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
+  "Flask>=3.0",
   "PyYAML>=6.0",
   "pydantic>=2.7",
   "pydantic-settings>=2.3",
@@ -21,9 +22,15 @@ dependencies = [
   "structlog>=24.0",
   "orjson>=3.10",
   "apscheduler>=3.10",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "PySide6>=6.7",
+  "pyqtgraph>=0.13",
   "prometheus-client>=0.20",
   "beautifulsoup4>=4.12",
   "lxml>=5.2",
+  "tushare>=1.4",
+  "akshare>=1.15",
 ]
 
 [project.optional-dependencies]
